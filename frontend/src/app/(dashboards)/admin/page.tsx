@@ -6,7 +6,7 @@ import {
   FiUsers, FiBook, FiPlay, FiShield, FiLogOut, FiUser,
   FiLoader, FiAlertCircle, FiToggleLeft, FiToggleRight,
   FiTrash2, FiSearch, FiBarChart2, FiX, FiRefreshCw,
-  FiUserCheck, FiUserX
+  FiUserCheck, FiUserX, FiKey, FiCopy, FiCheck
 } from 'react-icons/fi';
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
@@ -38,7 +38,17 @@ interface Stats {
   videos: number;
 }
 
-type Tab = 'overview' | 'users' | 'courses';
+interface Token {
+  _id: string;
+  code: string;
+  role: 'Student' | 'Teacher';
+  branch?: string;
+  isUsed: boolean;
+  assignedUser?: { name: string };
+  createdAt: string;
+}
+
+type Tab = 'overview' | 'users' | 'courses' | 'tokens';
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -47,12 +57,20 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [users, setUsers] = useState<User[]>([]);
   const [courses, setCourses] = useState<Course[]>([]);
+  const [tokens, setTokens] = useState<Token[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
   const [roleFilter, setRoleFilter] = useState<'All' | 'Student' | 'Teacher'>('All');
   const [confirmDelete, setConfirmDelete] = useState<User | null>(null);
   const [togglingId, setTogglingId] = useState<string | null>(null);
+
+  // Token Generation State
+  const [genRole, setGenRole] = useState<'Student' | 'Teacher'>('Student');
+  const [genBranch, setGenBranch] = useState('HSE Engineering');
+  const [genCount, setGenCount] = useState<number>(1);
+  const [generating, setGenerating] = useState(false);
+  const [copiedToken, setCopiedToken] = useState<string | null>(null);
 
   const authHeader = () => ({ Authorization: `Bearer ${localStorage.getItem('tma_token')}` });
 
@@ -69,6 +87,7 @@ export default function AdminDashboard() {
     fetchStats();
     fetchUsers();
     fetchCourses();
+    fetchTokens();
   }, []);
 
   const fetchStats = async () => {
@@ -94,6 +113,62 @@ export default function AdminDashboard() {
       const res = await fetch(`${API}/admin/courses`, { headers: authHeader() });
       if (res.ok) setCourses(await res.json());
     } catch {}
+  };
+
+  const fetchTokens = async () => {
+    try {
+      const res = await fetch(`${API}/tokens`, { headers: authHeader() });
+      if (res.ok) setTokens(await res.json());
+    } catch {}
+  };
+
+  const handleGenerateTokens = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (genCount < 1 || genCount > 100) return alert('Count must be between 1 and 100');
+    setGenerating(true);
+    try {
+      const res = await fetch(`${API}/tokens`, {
+        method: 'POST',
+        headers: { ...authHeader(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ count: genCount, role: genRole, branch: genBranch })
+      });
+      if (!res.ok) {
+        const d = await res.json();
+        throw new Error(d.message || 'Failed to generate tokens');
+      }
+      setGenCount(1);
+      await fetchTokens(); // Await ensures state is synced before unlocking button
+    } catch (err: any) {
+      alert(err.message);
+    } finally {
+      setGenerating(false);
+    }
+  };
+
+  const handleDeleteToken = async (tokenId: string) => {
+    if (!confirm('Are you sure you want to delete this token?')) return;
+    
+    // Optimistic UI update for instant visual refresh
+    const prevTokens = [...tokens];
+    setTokens(prev => prev.filter(t => t._id !== tokenId));
+
+    try {
+      const res = await fetch(`${API}/tokens/${tokenId}`, {
+        method: 'DELETE',
+        headers: authHeader()
+      });
+      if (!res.ok) throw new Error('Failed to delete token');
+    } catch (err: any) {
+      // Revert if API fails
+      setTokens(prevTokens);
+      alert(err.message);
+    }
+  };
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedToken(text);
+    setTimeout(() => setCopiedToken(null), 2000);
   };
 
   const handleToggleBlock = async (userId: string) => {
@@ -166,6 +241,7 @@ export default function AdminDashboard() {
             { id: 'overview', label: 'Overview', icon: <FiBarChart2 size={17} /> },
             { id: 'users', label: 'User Management', icon: <FiUsers size={17} /> },
             { id: 'courses', label: 'All Courses', icon: <FiBook size={17} /> },
+            { id: 'tokens', label: 'Token Management', icon: <FiKey size={17} /> },
           ] as { id: Tab; label: string; icon: React.ReactNode }[]).map(item => (
             <button
               key={item.id}
@@ -225,8 +301,8 @@ export default function AdminDashboard() {
             <div className="grid grid-cols-3 gap-4">
               {[
                 { label: 'Manage Users', desc: 'Block, unblock or delete accounts', action: () => setTab('users'), color: 'from-blue-500 to-indigo-500' },
-                { label: 'View All Courses', desc: 'Browse all courses on the platform', action: () => setTab('courses'), color: 'from-violet-500 to-purple-500' },
-                { label: 'Refresh Stats', desc: 'Reload real-time platform data', action: () => { fetchStats(); fetchUsers(); fetchCourses(); }, color: 'from-emerald-500 to-teal-500' },
+                { label: 'Generate Tokens', desc: 'Create access tokens for new users', action: () => setTab('tokens'), color: 'from-violet-500 to-purple-500' },
+                { label: 'Refresh Stats', desc: 'Reload real-time platform data', action: () => { fetchStats(); fetchUsers(); fetchCourses(); fetchTokens(); }, color: 'from-emerald-500 to-teal-500' },
               ].map((a, i) => (
                 <button key={i} onClick={a.action} className={`bg-gradient-to-br ${a.color} p-6 rounded-2xl text-left hover:opacity-90 transition-opacity cursor-pointer shadow-lg`}>
                   <h3 className="font-bold text-lg mb-1">{a.label}</h3>
@@ -349,6 +425,112 @@ export default function AdminDashboard() {
                 ))}
               </div>
             )}
+          </motion.div>
+        )}
+
+        {/* ── TOKENS TAB ── */}
+        {tab === 'tokens' && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <div className="mb-6 flex items-center justify-between">
+              <div>
+                <h1 className="text-3xl font-black tracking-tight">Token Management</h1>
+                <p className="text-white/40 mt-1">Generate and manage access tokens for registration</p>
+              </div>
+              <button onClick={fetchTokens} className="flex items-center gap-2 text-sm bg-white/5 hover:bg-white/10 border border-white/10 px-4 py-2 rounded-xl transition-all cursor-pointer">
+                <FiRefreshCw size={14} /> Refresh
+              </button>
+            </div>
+
+            {/* Generator Form */}
+            <div className="bg-white/5 border border-white/10 rounded-2xl p-6 mb-8">
+               <h2 className="text-xl font-bold mb-4">Generate New Tokens</h2>
+               <form onSubmit={handleGenerateTokens} className="flex flex-col md:flex-row gap-4 items-end">
+                  <div className="flex-1 w-full flex flex-col gap-1.5">
+                     <label className="text-[10px] uppercase font-bold text-white/40 tracking-widest pl-1">Target Role</label>
+                     <select className="bg-[#14151a] border border-white/5 rounded-xl px-4 py-3 outline-none text-sm text-white focus:border-purple-500/50 cursor-pointer"
+                       value={genRole} onChange={e => setGenRole(e.target.value as 'Student' | 'Teacher')}>
+                       <option value="Student">Student</option>
+                       <option value="Teacher">Teacher</option>
+                     </select>
+                  </div>
+                  
+                  <div className="flex-[2] w-full flex flex-col gap-1.5">
+                     <label className="text-[10px] uppercase font-bold text-white/40 tracking-widest pl-1">Branch</label>
+                     <select className="bg-[#14151a] border border-white/5 rounded-xl px-4 py-3 outline-none text-sm text-white focus:border-purple-500/50 cursor-pointer"
+                       value={genBranch} onChange={e => setGenBranch(e.target.value)}>
+                       <option>HSE Engineering</option>
+                       <option>General Duty Assistant</option>
+                       <option>Hospital Administration</option>
+                       <option>Ethical Hacking</option>
+                       <option>SOC Analyst</option>
+                     </select>
+                  </div>
+
+                  <div className="w-full md:w-24 flex flex-col gap-1.5">
+                     <label className="text-[10px] uppercase font-bold text-white/40 tracking-widest pl-1">Count</label>
+                     <input type="number" min="1" max="100" value={genCount} onChange={e => setGenCount(parseInt(e.target.value))}
+                       className="bg-[#14151a] border border-white/5 rounded-xl px-4 py-3 outline-none text-sm text-white focus:border-purple-500/50" />
+                  </div>
+
+                  <button type="submit" disabled={generating} className="w-full md:w-auto bg-gradient-to-r from-violet-600 to-purple-600 hover:opacity-90 text-white font-bold py-3 px-6 rounded-xl transition-all cursor-pointer disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg">
+                     {generating ? <FiLoader className="animate-spin" /> : <FiKey />} Generate
+                  </button>
+               </form>
+            </div>
+
+            {/* Tokens List */}
+            <h2 className="text-lg font-bold mb-4">All Generated Tokens</h2>
+            <div className="bg-[#1a1b26] border border-white/5 rounded-2xl overflow-hidden">
+               <div className="overflow-x-auto">
+                 <table className="w-full text-left text-sm whitespace-nowrap">
+                    <thead className="bg-white/5 text-white/40 text-xs uppercase font-bold">
+                       <tr>
+                          <th className="px-6 py-4">Token Code</th>
+                          <th className="px-6 py-4">Role</th>
+                          <th className="px-6 py-4">Branch</th>
+                          <th className="px-6 py-4">Status</th>
+                          <th className="px-6 py-4">Assigned To</th>
+                          <th className="px-6 py-4">Created Date</th>
+                          <th className="px-6 py-4">Actions</th>
+                       </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5">
+                       {tokens.length === 0 ? (
+                         <tr><td colSpan={6} className="text-center py-8 text-white/30">No tokens found.</td></tr>
+                       ) : tokens.map(token => (
+                         <tr key={token._id} className="hover:bg-white/5 transition-colors">
+                            <td className="px-6 py-4 font-mono font-bold text-white flex items-center gap-3">
+                               {token.code}
+                               <button onClick={() => copyToClipboard(token.code)} className="text-white/30 hover:text-white transition-colors">
+                                 {copiedToken === token.code ? <FiCheck className="text-green-400" /> : <FiCopy />}
+                               </button>
+                            </td>
+                            <td className="px-6 py-4">
+                               <span className={`text-[10px] font-black px-2 py-1 rounded-md ${token.role === 'Teacher' ? 'bg-pink-500/20 text-pink-400' : 'bg-blue-500/20 text-blue-400'}`}>
+                                 {token.role}
+                               </span>
+                            </td>
+                            <td className="px-6 py-4 text-white/70">{token.branch || '—'}</td>
+                            <td className="px-6 py-4">
+                               {token.isUsed ? (
+                                  <span className="text-xs font-bold text-green-400 flex items-center gap-1"><FiCheck /> Used</span>
+                               ) : (
+                                  <span className="text-xs font-bold text-amber-400">Available</span>
+                               )}
+                            </td>
+                            <td className="px-6 py-4 text-white/70">{token.assignedUser?.name || '—'}</td>
+                            <td className="px-6 py-4 text-white/50">{new Date(token.createdAt).toLocaleDateString()}</td>
+                            <td className="px-6 py-4">
+                               <button onClick={() => handleDeleteToken(token._id)} className="text-red-400 hover:text-red-300 p-2 hover:bg-red-500/10 rounded-lg transition-colors" title="Delete Token">
+                                  <FiTrash2 size={14} />
+                               </button>
+                            </td>
+                         </tr>
+                       ))}
+                    </tbody>
+                 </table>
+               </div>
+            </div>
           </motion.div>
         )}
       </main>
