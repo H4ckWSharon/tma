@@ -83,7 +83,7 @@ export default function LoginPage() {
 
 
   return (
-    <div className="min-h-screen bg-[#121316] flex items-center justify-center p-4 relative overflow-hidden font-sans">
+    <div className="min-h-screen bg-[#121316] flex items-start sm:items-center justify-center p-3 sm:p-4 relative overflow-hidden font-sans">
       {/* Background blobs */}
       <div className="absolute top-[-150px] right-[-50px] w-[600px] h-[600px] bg-[#6c38eb]/10 rounded-full blur-[150px] pointer-events-none" />
       <div className="absolute bottom-[-150px] left-[-150px] w-[600px] h-[600px] bg-[#00d4ff]/10 rounded-full blur-[150px] pointer-events-none" />
@@ -102,12 +102,12 @@ export default function LoginPage() {
         </div>
 
         {/* ── STUDENT LOGIN FORM ── */}
-        <div className="w-full bg-[#1b1d24] border border-white/5 rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col md:flex-row">
+        <div className="w-full bg-[#1b1d24] border border-white/5 rounded-[1.5rem] sm:rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col md:flex-row">
             
             {/* Left Side: Form */}
-            <div className="w-full md:w-6/12 p-10 md:p-14 flex flex-col justify-center relative order-2 md:order-1">
-              <div className="mb-10">
-                 <h2 className="text-4xl font-bold text-white tracking-tight mb-3">Student Login.</h2>
+            <div className="w-full md:w-6/12 p-6 sm:p-10 md:p-14 flex flex-col justify-center relative order-2 md:order-1">
+              <div className="mb-8 md:mb-10">
+                 <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">Student Login.</h2>
                  <p className="text-white/50 font-medium tracking-wide">Welcome back to the portal.</p>
               </div>
               
@@ -151,10 +151,15 @@ export default function LoginPage() {
               </form>
             </div>
 
-            {/* Right Side: 3D Illustration matching reference */}
+            {/* Right Side: 3D Illustration */}
             <div className="w-full md:w-6/12 bg-[#22242c] p-12 flex flex-col items-center justify-center relative overflow-hidden hidden md:flex border-l border-white/5 order-1 md:order-2">
-              <div className="absolute top-8 right-8 bg-[#1b1d24] rounded-2xl px-6 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.4)] border border-white/5 z-20">
-                <img src="/logo.png" alt="Tech Meridian Academy" style={{ mixBlendMode: 'plus-lighter' }} className="h-10 w-auto opacity-70" />
+              {/* Logo badge – small, clean, top-right */}
+              <div className="absolute top-5 right-5 z-20 bg-white rounded-xl p-2 shadow-lg">
+                <img
+                  src="/logo.png"
+                  alt="Tech Meridian Academy"
+                  className="w-36 h-auto object-contain"
+                />
               </div>
 
               {/* The big circular vibrant gradient */}

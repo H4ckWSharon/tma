@@ -199,10 +199,10 @@ export default function Home() {
 
   const courses: CourseType[] = [
     {
-      title: "HSE Engineering",
+      title: "Diploma in HSE Engineering",
       category: "Industrial Safety",
-      desc: "Master health, safety, and environmental standards for industrial roles.",
-      duration: "12 WEEKS",
+      desc: "Master health, safety & environmental standards for high-risk industrial environments with hands-on training.",
+      duration: "6 MONTHS",
       img: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&q=80",
       icon: "⚙️",
       accentColor: "#f5c518",
@@ -211,11 +211,11 @@ export default function Home() {
       cardBg: "from-[#1a1408] to-[#0d0d0d]",
     },
     {
-      title: "General Duty (GEN)",
+      title: "General Duty Assistant (GDA) General",
       category: "Healthcare",
-      desc: "Comprehensive general duty training for hospital and clinical environments.",
-      duration: "08 WEEKS",
-      img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&q=80",
+      desc: "Comprehensive GDA training covering patient care, ward management and clinical support in hospitals.",
+      duration: "6 MONTHS",
+      img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80",
       icon: "🏥",
       accentColor: "#ff6b35",
       accentBg: "rgba(255,107,53,0.2)",
@@ -223,10 +223,10 @@ export default function Home() {
       cardBg: "from-[#180a04] to-[#0d0d0d]",
     },
     {
-      title: "General Duty (NCVET)",
-      category: "Certified Course",
-      desc: "NCVET-certified general duty program recognized across Indian hospitals.",
-      duration: "08 WEEKS",
+      title: "General Duty Assistant (GDA) NCVET",
+      category: "NCVET Certified",
+      desc: "Nationally recognized NCVET-certified GDA program, accepted across all major hospitals in India.",
+      duration: "6 MONTHS",
       img: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=600&q=80",
       icon: "📋",
       accentColor: "#f472b6",
@@ -235,11 +235,11 @@ export default function Home() {
       cardBg: "from-[#180612] to-[#0d0d0d]",
     },
     {
-      title: "Hospital Administration",
+      title: "Diploma in Hospital Administration",
       category: "Management",
-      desc: "Learn hospital operations, patient management, and administrative excellence.",
-      duration: "24 WEEKS",
-      img: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?w=600&q=80",
+      desc: "Lead healthcare facilities with expertise in hospital operations, patient flow & administrative excellence.",
+      duration: "6 MONTHS ",
+      img: "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=600&q=80",
       icon: "🏢",
       accentColor: "#38bdf8",
       accentBg: "rgba(56,189,248,0.2)",
@@ -247,11 +247,11 @@ export default function Home() {
       cardBg: "from-[#040e18] to-[#0d0d0d]",
     },
     {
-      title: "Ethical Hacking",
+      title: "Certified Ethical Hacker (C|EH)",
       category: "Cyber Security",
-      desc: "Penetration testing, vulnerability assessment, and offensive security skills.",
-      duration: "16 WEEKS",
-      img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80",
+      desc: "EC-Council aligned C|EH training — penetration testing, vulnerability assessment & offensive security.",
+      duration: "6 MONTHS",
+      img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80",
       icon: "🛡️",
       accentColor: "#4ade80",
       accentBg: "rgba(74,222,128,0.2)",
@@ -259,11 +259,11 @@ export default function Home() {
       cardBg: "from-[#060f08] to-[#0d0d0d]",
     },
     {
-      title: "SOC Analyst",
+      title: "Certified SOC Analyst (C|SA)",
       category: "Security Operations",
-      desc: "Become a Security Operations Center analyst with real-world SIEM skills.",
-      duration: "16 WEEKS",
-      img: "https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=600&q=80",
+      desc: "Become a job-ready SOC Analyst with real-world SIEM, threat detection & incident response skills.",
+      duration: "6 MONTHS ",
+      img: "https://images.unsplash.com/photo-1551808525-51a94da548ce?w=600&q=80",
       icon: "📡",
       accentColor: "#a78bfa",
       accentBg: "rgba(167,139,250,0.2)",
@@ -303,7 +303,7 @@ export default function Home() {
     <main className="min-h-screen font-sans" style={{ background: 'linear-gradient(135deg, #07071a 0%, #0d0d1f 50%, #070714 100%)' }}>
 
       {/* ══════════════════════════ HERO ══════════════════════════ */}
-      <section className="relative w-full overflow-hidden" style={{ minHeight: '100vh' }}>
+      <section className="relative w-full overflow-hidden" style={{ minHeight: '100svh' }}>
 
         {/* Animated mesh background */}
         <div className="absolute inset-0 z-0">
@@ -334,11 +334,32 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#07071a]/95 via-[#07071a]/70 to-transparent z-0" />
 
         {/* Content */}
-        <div className="relative z-10 max-w-[1200px] mx-auto px-6 flex flex-col justify-center" style={{ minHeight: '100vh' }}>
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-12 pt-24 pb-20">
+        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col justify-center" style={{ minHeight: '100svh' }}>
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 pt-20 pb-16 lg:pt-24 lg:pb-20">
 
             {/* Left: Text */}
             <div className="w-full lg:w-[55%] flex flex-col items-start">
+
+              {/* ── Brand Logo (hero) ── */}
+              <motion.div
+                initial={{ opacity: 0, y: -16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+                className="mb-7 inline-block"
+              >
+                <img
+                  src="/logo.png"
+                  alt="Tech Meridian Academy"
+                  className="h-12 sm:h-14 w-auto object-contain"
+                  style={{
+                    maxWidth: '220px',
+                    background: 'white',
+                    borderRadius: '10px',
+                    padding: '5px 10px',
+                    boxShadow: '0 4px 24px rgba(0,0,0,0.4), 0 0 32px rgba(168,109,180,0.2)',
+                  }}
+                />
+              </motion.div>
 
               {/* Accent badge */}
               <AnimatePresence mode="wait">
@@ -356,7 +377,7 @@ export default function Home() {
               <AnimatePresence mode="wait">
                 <motion.h1 key={current + '-h1'}
                   initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 40 }} transition={{ duration: 0.5 }}
-                  className="text-5xl sm:text-6xl md:text-7xl font-black text-white leading-[1.05] mb-4"
+                  className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl font-black text-white leading-[1.05] mb-4"
                 >
                   {slide.headline}{' '}
                   <span className="relative inline-block">
@@ -379,7 +400,7 @@ export default function Home() {
                 <motion.p key={current + '-p'}
                   initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
-                  className="text-lg md:text-xl leading-relaxed mb-10 font-medium max-w-xl"
+                  className="text-base md:text-xl leading-relaxed mb-8 lg:mb-10 font-medium max-w-xl"
                   style={{ color: 'rgba(255,255,255,0.65)' }}
                 >
                   {slide.sub}
@@ -431,7 +452,7 @@ export default function Home() {
             </div>
 
             {/* Right: Floating visual card */}
-            <div className="w-full lg:w-[42%] flex items-center justify-center">
+            <div className="w-full lg:w-[42%] flex items-center justify-center mt-4 lg:mt-0">
               <motion.div
                 animate={{ y: [0, -14, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -495,21 +516,21 @@ export default function Home() {
         </div>
 
         {/* Nav arrows */}
-        <button onClick={prev} className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/8 backdrop-blur-md border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition-all">
-          <FiChevronLeft size={22} />
+        <button onClick={prev} className="absolute left-2 md:left-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition-all">
+          <FiChevronLeft size={18} />
         </button>
-        <button onClick={next} className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white/8 backdrop-blur-md border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition-all">
-          <FiChevronRight size={22} />
+        <button onClick={next} className="absolute right-2 md:right-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center text-white hover:bg-white/20 transition-all">
+          <FiChevronRight size={18} />
         </button>
       </section>
 
       {/* ══════════════════════════ STATS STRIP ══════════════════════════ */}
-      <section className="w-full py-16 px-6">
+      <section className="w-full py-10 md:py-16 px-4 sm:px-6">
         <div className="max-w-[1100px] mx-auto">
-          <div className="relative rounded-[2.5rem] p-8 md:p-12 overflow-hidden border border-white/10"
+          <div className="relative rounded-[2rem] md:rounded-[2.5rem] p-6 md:p-12 overflow-hidden border border-white/10"
             style={{ background: 'linear-gradient(135deg, rgba(168,109,180,0.15) 0%, rgba(56,189,248,0.1) 50%, rgba(74,222,128,0.1) 100%)' }}>
-            <div className="absolute inset-0 backdrop-blur-xl rounded-[2.5rem]" />
-            <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="absolute inset-0 backdrop-blur-xl rounded-[2rem] md:rounded-[2.5rem]" />
+            <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               <StatBadge value="5000+" label="Students Placed" icon={<FiUsers size={22} />} />
               <StatBadge value="6+" label="Expert Courses" icon={<FiAward size={22} />} />
               <StatBadge value="100%" label="Placement Focus" icon={<FiZap size={22} />} />
@@ -520,11 +541,11 @@ export default function Home() {
       </section>
 
       {/* ══════════════════════════ 3D COURSES ══════════════════════════ */}
-      <section id="courses" className="w-full py-20 px-6">
+      <section id="courses" className="w-full py-14 md:py-20 px-4 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
 
           {/* Section header */}
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 md:mb-16">
             <motion.p
               initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
               className="text-xs font-black tracking-[0.35em] uppercase text-purple-400 mb-4"
@@ -533,7 +554,7 @@ export default function Home() {
             </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-              className="text-4xl md:text-6xl font-black text-white leading-tight"
+              className="text-3xl sm:text-4xl md:text-6xl font-black text-white leading-tight"
             >
               Choose Your{' '}
               <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(135deg, #c084fc, #38bdf8)' }}>
@@ -543,14 +564,14 @@ export default function Home() {
             <motion.p
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-lg text-white/50 mt-4 max-w-xl mx-auto"
+              className="text-base md:text-lg text-white/50 mt-4 max-w-xl mx-auto px-4"
             >
               Industry-leading programs designed to fast-track your career in today's most in-demand fields.
             </motion.p>
           </div>
 
           {/* 3D Card Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {courses.map((course, i) => (
               <Course3DCard key={i} course={course} index={i} />
             ))}
@@ -559,11 +580,11 @@ export default function Home() {
       </section>
 
       {/* ══════════════════════════ FEATURES ══════════════════════════ */}
-      <section id="features" className="w-full py-24 px-6">
+      <section id="features" className="w-full py-14 md:py-24 px-4 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
-          <div className="text-center mb-20">
+          <div className="text-center mb-12 md:mb-20">
             <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-xs font-black tracking-[0.35em] uppercase text-cyan-400 mb-4">Why Us</motion.p>
-            <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-4xl md:text-6xl font-black text-white">
+            <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl sm:text-4xl md:text-6xl font-black text-white">
               Why Choose{' '}
               <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(135deg, #00e5d1, #a78bfa)' }}>
                 Tech Meridian?
@@ -634,20 +655,20 @@ export default function Home() {
       </section>
 
       {/* ══════════════════════════ CTA BANNER ══════════════════════════ */}
-      <section className="w-full px-6 py-16">
+      <section className="w-full px-4 sm:px-6 py-10 md:py-16">
         <div className="max-w-[1100px] mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-            className="relative overflow-hidden rounded-[3rem] p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-10"
+            className="relative overflow-hidden rounded-[2rem] md:rounded-[3rem] p-8 sm:p-10 md:p-16 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-10"
             style={{ background: 'linear-gradient(135deg, #6d28d9 0%, #7c3aed 40%, #4f46e5 100%)' }}
           >
             {/* BG decoration */}
             <div className="absolute top-0 right-0 w-80 h-80 rounded-full opacity-20 blur-3xl" style={{ background: '#c084fc', transform: 'translate(40%, -40%)' }} />
             <div className="absolute bottom-0 left-0 w-60 h-60 rounded-full opacity-20 blur-3xl" style={{ background: '#38bdf8', transform: 'translate(-30%, 40%)' }} />
 
-            <div className="relative z-10 text-white max-w-lg">
+            <div className="relative z-10 text-white max-w-lg w-full">
               <p className="text-xs font-black tracking-[0.3em] uppercase text-purple-200 mb-3">Free Consultation</p>
-              <h2 className="text-3xl md:text-4xl font-black mb-4 leading-tight">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-black mb-4 leading-tight">
                 Confused About<br />Which Course?
               </h2>
               <p className="text-purple-200 font-medium leading-relaxed">
@@ -656,7 +677,7 @@ export default function Home() {
               <p className="text-white/50 text-sm mt-3 italic">⏱ Expected wait time: 15 minutes</p>
             </div>
 
-            <form className="relative z-10 w-full md:w-[380px] flex flex-col gap-4">
+            <form className="relative z-10 w-full md:w-[380px] flex flex-col gap-4" onSubmit={e => e.preventDefault()}>
               <input
                 type="text"
                 placeholder="Your Full Name"
@@ -683,18 +704,38 @@ export default function Home() {
       </section>
 
       {/* ══════════════════════════ FOOTER ══════════════════════════ */}
-      <footer className="w-full py-12 flex flex-col items-center gap-6 border-t border-white/8">
-        <div className="flex items-center gap-3">
-          <div className="w-2 h-2 bg-green-400 rounded-full shadow-[0_0_10px_#4ade80] animate-pulse" />
-          <span className="text-white/50 font-black tracking-[0.25em] text-xs uppercase">Tech Meridian Academy</span>
-        </div>
+      <footer className="w-full py-14 flex flex-col items-center gap-7 border-t border-white/8 px-4">
+
+        {/* Logo with glow blend */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          whileHover={{ scale: 1.03 }}
+          className="rounded-2xl overflow-hidden cursor-pointer"
+          style={{
+            background: 'white',
+            boxShadow: '0 0 0 1px rgba(255,255,255,0.06), 0 8px 40px rgba(0,0,0,0.5), 0 0 50px rgba(168,109,180,0.28), 0 0 100px rgba(56,189,248,0.1)',
+          }}
+        >
+          <img
+            src="/logo.png"
+            alt="Tech Meridian Academy"
+            className="w-52 sm:w-64 h-auto object-contain block"
+          />
+        </motion.div>
+
+        {/* Divider */}
+        <div className="w-24 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
         <motion.div
           animate={{ rotateX: [5, -5, 5], rotateY: [-10, 10, -10], y: [-4, 4, -4] }}
           transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
           className="px-8 py-3 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-white/40 text-xs font-black tracking-widest uppercase"
           style={{ transformStyle: 'preserve-3d', textShadow: '0 2px 0 rgba(0,0,0,0.8)' }}
         >
-          Developed by Sharon Anil
+          Developed by SKYCLOUD TECHNOLOGIES
         </motion.div>
         <p className="text-white/25 text-xs">© 2025 Tech Meridian Academy. All rights reserved.</p>
       </footer>
@@ -706,6 +747,9 @@ export default function Home() {
         ::-webkit-scrollbar { width: 6px; background: #0d0d1f; }
         ::-webkit-scrollbar-thumb { background: rgba(168,109,180,0.4); border-radius: 999px; }
         ::selection { background: rgba(168,109,180,0.4); color: white; }
+        @media (max-width: 640px) {
+          .hero-visual { display: none; }
+        }
       `}} />
     </main>
   );

@@ -267,10 +267,10 @@ export default function TeacherDashboard() {
   const totalVideos = Object.values(courseVideos).flat().length;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans">
+    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans overflow-x-hidden">
 
       {/* Nav */}
-      <nav className="bg-white border-b border-slate-200 sticky top-0 z-50 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+      <nav className="bg-white border-b border-slate-200 sticky top-0 z-50 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div className="flex items-center gap-3">
           <Link href="/">
              <img src="/logo.png" alt="Tech Meridian Academy" className="h-8 md:h-10 object-contain mix-blend-multiply" />
@@ -300,10 +300,10 @@ export default function TeacherDashboard() {
         </div>
       </nav>
 
-      <main className="max-w-6xl mx-auto px-6 py-10">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-10">
         {/* Header */}
-        <div className="mb-10">
-          <h1 className="text-4xl font-black tracking-tight mb-1 text-slate-900">
+        <div className="mb-8 md:mb-10">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight mb-1 text-slate-900">
             Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'}, {user?.name?.split(' ')[0] || 'Teacher'} 👋
           </h1>
           <p className="text-slate-400 text-lg">Manage your courses and track student progress.</p>
@@ -362,8 +362,8 @@ export default function TeacherDashboard() {
               <motion.div key={course._id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                 className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
 
-                <div className="flex items-center justify-between p-6">
-                  <button className="flex items-center gap-4 text-left flex-1 cursor-pointer" onClick={() => fetchVideos(course._id)}>
+                <div className="flex flex-wrap items-center justify-between gap-2 p-4 sm:p-6">
+                  <div className="flex items-center gap-3 text-left flex-1 cursor-pointer min-w-0" onClick={() => fetchVideos(course._id)}>
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#2d3b8e] to-[#f44bad] flex items-center justify-center text-white font-black text-lg">
                       {course.title.charAt(0)}
                     </div>
@@ -372,20 +372,20 @@ export default function TeacherDashboard() {
                       <p className="text-sm text-slate-400 mt-0.5">{course.branch} · {new Date(course.createdAt).toLocaleDateString()}</p>
                       {course.description && <p className="text-sm text-slate-500 mt-1 line-clamp-1">{course.description}</p>}
                     </div>
-                  </button>
-                  <div className="flex items-center gap-2 ml-4 shrink-0">
+                  </div>
+                  <div className="flex items-center gap-2 ml-2 sm:ml-4 shrink-0 flex-wrap justify-end">
                     <button
                       onClick={() => { setShowUploadVideo(course._id); setExpandedCourse(course._id); }}
-                      className="flex items-center gap-1.5 text-xs bg-[#2d3b8e]/10 text-[#2d3b8e] hover:bg-[#2d3b8e]/20 px-3 py-2 rounded-lg font-bold transition-colors cursor-pointer"
+                      className="flex items-center gap-1.5 text-xs bg-[#2d3b8e]/10 text-[#2d3b8e] hover:bg-[#2d3b8e]/20 px-2 sm:px-3 py-2 rounded-lg font-bold transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      <FiUploadCloud size={13} /> Upload Video
+                      <FiUploadCloud size={13} /> <span className="hidden sm:inline">Upload Video</span><span className="sm:hidden">Upload</span>
                     </button>
                     <button
                       onClick={() => handleDeleteCourse(course._id, course.title)}
-                      className="flex items-center gap-1.5 text-xs bg-red-50 text-red-500 hover:bg-red-100 px-3 py-2 rounded-lg font-bold transition-colors cursor-pointer"
+                      className="flex items-center gap-1.5 text-xs bg-red-50 text-red-500 hover:bg-red-100 px-2 sm:px-3 py-2 rounded-lg font-bold transition-colors cursor-pointer"
                       title="Delete course and all its videos"
                     >
-                      <FiTrash2 size={13} /> Delete
+                      <FiTrash2 size={13} /> <span className="hidden sm:inline">Delete</span>
                     </button>
                     <motion.button animate={{ rotate: isExp ? 180 : 0 }}
                       onClick={() => fetchVideos(course._id)}

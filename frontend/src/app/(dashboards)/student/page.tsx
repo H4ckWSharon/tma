@@ -140,9 +140,9 @@ export default function StudentDashboard() {
   const totalVideos = Object.values(courseVideos).flat().length;
 
   return (
-    <div className="min-h-screen bg-[#0d0e1a] text-white font-sans">
+    <div className="min-h-screen bg-[#0d0e1a] text-white font-sans overflow-x-hidden">
       {/* Top Nav */}
-      <nav className="border-b border-white/10 bg-[#0d0e1a]/80 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <nav className="border-b border-white/10 bg-[#0d0e1a]/80 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Link href="/" className="bg-white rounded-lg p-1">
              <img src="/logo.png" alt="Tech Meridian Academy" className="h-8 md:h-10 object-contain mix-blend-multiply" />
@@ -165,10 +165,10 @@ export default function StudentDashboard() {
         </div>
       </nav>
 
-      <main className="max-w-6xl mx-auto px-6 py-10">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 md:py-10">
         {/* Hero */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-10">
-          <h1 className="text-4xl font-black tracking-tight mb-1">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8 md:mb-10">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight mb-1">
             Welcome back{user ? `, ${user.name.split(' ')[0]}` : ''}! 👋
           </h1>
           <p className="text-white/50 text-lg">
