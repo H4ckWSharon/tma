@@ -362,31 +362,33 @@ export default function TeacherDashboard() {
               <motion.div key={course._id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}
                 className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
 
-                <div className="flex flex-wrap items-center justify-between gap-2 p-4 sm:p-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6">
                   <div className="flex items-center gap-3 text-left flex-1 cursor-pointer min-w-0" onClick={() => fetchVideos(course._id)}>
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#2d3b8e] to-[#f44bad] flex items-center justify-center text-white font-black text-lg">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#2d3b8e] to-[#f44bad] flex shrink-0 items-center justify-center text-white font-black text-base sm:text-lg">
                       {course.title.charAt(0)}
                     </div>
-                    <div>
-                      <h3 className="font-bold text-lg text-slate-900 leading-tight">{course.title}</h3>
-                      <p className="text-sm text-slate-400 mt-0.5">{course.branch} · {new Date(course.createdAt).toLocaleDateString()}</p>
-                      {course.description && <p className="text-sm text-slate-500 mt-1 line-clamp-1">{course.description}</p>}
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-bold text-base sm:text-lg text-slate-900 leading-tight truncate">{course.title}</h3>
+                      <p className="text-xs sm:text-sm text-slate-400 mt-0.5">{course.branch} · {new Date(course.createdAt).toLocaleDateString()}</p>
+                      {course.description && <p className="text-xs sm:text-sm text-slate-500 mt-1 line-clamp-1">{course.description}</p>}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 ml-2 sm:ml-4 shrink-0 flex-wrap justify-end">
-                    <button
-                      onClick={() => { setShowUploadVideo(course._id); setExpandedCourse(course._id); }}
-                      className="flex items-center gap-1.5 text-xs bg-[#2d3b8e]/10 text-[#2d3b8e] hover:bg-[#2d3b8e]/20 px-2 sm:px-3 py-2 rounded-lg font-bold transition-colors cursor-pointer whitespace-nowrap"
-                    >
-                      <FiUploadCloud size={13} /> <span className="hidden sm:inline">Upload Video</span><span className="sm:hidden">Upload</span>
-                    </button>
-                    <button
-                      onClick={() => handleDeleteCourse(course._id, course.title)}
-                      className="flex items-center gap-1.5 text-xs bg-red-50 text-red-500 hover:bg-red-100 px-2 sm:px-3 py-2 rounded-lg font-bold transition-colors cursor-pointer"
-                      title="Delete course and all its videos"
-                    >
-                      <FiTrash2 size={13} /> <span className="hidden sm:inline">Delete</span>
-                    </button>
+                  <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto border-t border-slate-100 sm:border-none pt-3 sm:pt-0 shrink-0">
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => { setShowUploadVideo(course._id); setExpandedCourse(course._id); }}
+                        className="flex items-center gap-1 text-xs bg-[#2d3b8e]/10 text-[#2d3b8e] hover:bg-[#2d3b8e]/20 px-2.5 py-2 rounded-lg font-bold transition-colors cursor-pointer whitespace-nowrap"
+                      >
+                        <FiUploadCloud size={13} /> <span>Upload</span>
+                      </button>
+                      <button
+                        onClick={() => handleDeleteCourse(course._id, course.title)}
+                        className="flex items-center gap-1 text-xs bg-red-50 text-red-500 hover:bg-red-100 px-2.5 py-2 rounded-lg font-bold transition-colors cursor-pointer"
+                        title="Delete course and all its videos"
+                      >
+                        <FiTrash2 size={13} /> <span>Delete</span>
+                      </button>
+                    </div>
                     <motion.button animate={{ rotate: isExp ? 180 : 0 }}
                       onClick={() => fetchVideos(course._id)}
                       className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
@@ -458,23 +460,27 @@ export default function TeacherDashboard() {
                       ) : (
                         <div className="space-y-2">
                           {videos.map((v, vi) => (
-                            <div key={v._id} className="flex items-center gap-4 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl p-4 transition-colors group">
-                              <div className="w-9 h-9 rounded-lg bg-[#2d3b8e]/10 text-[#2d3b8e] flex items-center justify-center text-sm font-bold shrink-0">
-                                {vi + 1}
+                            <div key={v._id} className="flex items-center justify-between gap-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl p-3 sm:p-4 transition-colors group">
+                              <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+                                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#2d3b8e]/10 text-[#2d3b8e] flex items-center justify-center text-xs sm:text-sm font-bold shrink-0">
+                                  {vi + 1}
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                  <p className="font-semibold text-xs sm:text-sm text-slate-900 truncate">{v.title}</p>
+                                  {v.description && <p className="text-[10px] sm:text-xs text-slate-400 truncate">{v.description}</p>}
+                                </div>
                               </div>
-                              <div className="flex-1 min-w-0">
-                                <p className="font-semibold text-sm text-slate-900 truncate">{v.title}</p>
-                                {v.description && <p className="text-xs text-slate-400 truncate">{v.description}</p>}
+                              <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                                <div className="flex items-center gap-0.5 sm:gap-1 text-[10px] sm:text-xs text-slate-400">
+                                  <FiClock size={11} className="sm:size-[13px]" /> <span>{fmt(v.duration)}</span>
+                                </div>
+                                <button
+                                  onClick={() => fetchAnalytics(v._id)}
+                                  className="flex items-center gap-1 text-[10px] sm:text-xs bg-pink-50 text-[#f44bad] hover:bg-pink-100 px-2 sm:px-3 py-1.5 rounded-lg font-bold transition-colors cursor-pointer"
+                                >
+                                  <FiBarChart2 size={11} className="sm:size-[13px]" /> <span className="hidden sm:inline">Analytics</span>
+                                </button>
                               </div>
-                              <div className="flex items-center gap-1 text-xs text-slate-400 shrink-0">
-                                <FiClock size={12} /> {fmt(v.duration)}
-                              </div>
-                              <button
-                                onClick={() => fetchAnalytics(v._id)}
-                                className="flex items-center gap-1 text-xs bg-pink-50 text-[#f44bad] hover:bg-pink-100 px-3 py-1.5 rounded-lg font-bold transition-colors cursor-pointer shrink-0"
-                              >
-                                <FiBarChart2 size={12} /> Analytics
-                              </button>
                             </div>
                           ))}
                         </div>
@@ -495,7 +501,7 @@ export default function TeacherDashboard() {
             className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
             onClick={() => setShowCreateCourse(false)}>
             <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl"
+              className="bg-white rounded-3xl p-6 sm:p-8 w-full max-w-md shadow-2xl max-h-[90vh] overflow-y-auto"
               onClick={e => e.stopPropagation()}>
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-black text-slate-900">Create New Course</h2>
@@ -541,7 +547,7 @@ export default function TeacherDashboard() {
             className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
             onClick={() => { setShowAnalytics(null); setAnalytics([]); setAnalyticsError(null); }}>
             <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-3xl p-8 w-full max-w-lg shadow-2xl max-h-[80vh] overflow-y-auto"
+              className="bg-white rounded-3xl p-6 sm:p-8 w-full max-w-lg shadow-2xl max-h-[90vh] overflow-y-auto"
               onClick={e => e.stopPropagation()}>
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-black text-slate-900 flex items-center gap-2"><FiBarChart2 className="text-[#f44bad]" /> Lesson Analytics</h2>

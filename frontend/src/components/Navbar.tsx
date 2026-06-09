@@ -36,11 +36,11 @@ export default function Navbar() {
         <div className="flex items-center gap-4 sm:gap-6">
           <span className="flex items-center gap-1.5">
             <FiPhone size={12} className="text-blue-300 shrink-0" />
-            <span>+91 9544 568 568</span>
+            <span>+91 8075371321</span>
           </span>
           <span className="hidden sm:flex items-center gap-1.5 border-l border-white/20 pl-5">
             <FiMail size={12} className="text-blue-300 shrink-0" />
-            info@techmeridianacademy.com
+            techmeridianacademy@gmail.com
           </span>
         </div>
         <div className="flex items-center gap-4 sm:gap-6">
@@ -66,7 +66,7 @@ export default function Navbar() {
             <img
               src="/logo.png"
               alt="Tech Meridian Academy"
-              style={{ height: '40px', width: 'auto', maxWidth: '160px', objectFit: 'contain', display: 'block' }}
+              style={{ height: '52px', width: 'auto', maxWidth: '210px', objectFit: 'contain', display: 'block' }}
             />
           </Link>
 

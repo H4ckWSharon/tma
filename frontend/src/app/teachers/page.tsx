@@ -102,19 +102,19 @@ export default function TeacherAuthPage() {
           <div className="flex border-b border-white/10">
             <button
               onClick={() => { setTab('login'); setError(''); setSuccess(''); }}
-              className={`flex-1 py-4 text-sm font-black tracking-wider uppercase transition-all flex items-center justify-center gap-2 ${tab === 'login' ? 'bg-white/10 text-white border-b-2 border-[#00d4ff]' : 'text-white/40 hover:text-white/70'}`}
+              className={`flex-1 py-4 text-xs sm:text-sm font-black tracking-wider uppercase transition-all flex items-center justify-center gap-2 ${tab === 'login' ? 'bg-white/10 text-white border-b-2 border-[#00d4ff]' : 'text-white/40 hover:text-white/70'}`}
             >
-              <FiLogIn size={15} /> Instructor Login
+              <FiLogIn size={15} /> <span className="hidden sm:inline">Instructor </span>Login
             </button>
             <button
               onClick={() => { setTab('register'); setError(''); setSuccess(''); }}
-              className={`flex-1 py-4 text-sm font-black tracking-wider uppercase transition-all flex items-center justify-center gap-2 ${tab === 'register' ? 'bg-white/10 text-white border-b-2 border-[#a86db4]' : 'text-white/40 hover:text-white/70'}`}
+              className={`flex-1 py-4 text-xs sm:text-sm font-black tracking-wider uppercase transition-all flex items-center justify-center gap-2 ${tab === 'register' ? 'bg-white/10 text-white border-b-2 border-[#a86db4]' : 'text-white/40 hover:text-white/70'}`}
             >
               <FiUserPlus size={15} /> Register
             </button>
           </div>
 
-          <div className="p-8">
+          <div className="p-5 sm:p-8">
             {/* Error / Success */}
             <AnimatePresence>
               {error && (

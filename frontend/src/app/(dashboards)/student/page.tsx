@@ -152,8 +152,8 @@ export default function StudentDashboard() {
           {user && (
             <div className="flex items-center gap-2 text-xs sm:text-sm text-white/60 bg-white/5 px-3 sm:px-4 py-2 rounded-full border border-white/10">
               <FiUser size={14} />
-              <span className="hidden sm:inline">{user.name}</span>
-              <span className="text-purple-400 font-bold">• {user.branch}</span>
+              <span className="inline">{user.name.split(' ')[0]}</span>
+              <span className="text-purple-400 font-bold hidden md:inline">• {user.branch}</span>
             </div>
           )}
           <button
@@ -258,31 +258,30 @@ export default function StudentDashboard() {
               >
                 {/* Course Header */}
                 <button
-                  className="w-full flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 sm:p-6 text-left cursor-pointer gap-4 sm:gap-0"
+                  className="w-full flex items-center justify-between p-4 sm:p-6 text-left cursor-pointer gap-4"
                   onClick={() => fetchVideos(course._id)}
                 >
-                  <div className="flex items-center gap-4 border-b sm:border-none border-white/5 pb-4 sm:pb-0 w-full sm:w-auto">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 flex shrink-0 items-center justify-center text-2xl font-black">
+                  <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 flex shrink-0 items-center justify-center text-xl sm:text-2xl font-black">
                       {BRANCH_ICONS[course.branch] || '📘'}
                     </div>
-                    <div>
-                      <h3 className="font-bold text-lg sm:text-xl leading-tight text-white mb-1">{course.title}</h3>
-                      <p className="text-xs sm:text-sm text-white/40 mt-0.5">
-                        By {course.teacherId?.name || 'Teacher'} <span className="text-[#00d4ff] mx-1">•</span> {course.branch}
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-bold text-base sm:text-xl leading-tight text-white mb-0.5 truncate">{course.title}</h3>
+                      <p className="text-[11px] sm:text-sm text-white/40 truncate">
+                        By {course.teacherId?.name || 'Teacher'} <span className="text-[#00d4ff] mx-0.5 sm:mx-1">•</span> {course.branch}
                       </p>
                       {course.description && (
-                         <p className="text-xs sm:text-sm text-white/50 mt-1 line-clamp-2 md:line-clamp-1 pr-4">{course.description}</p>
+                         <p className="text-xs sm:text-sm text-white/50 mt-1 line-clamp-1 pr-2 hidden sm:block">{course.description}</p>
                       )}
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 shrink-0 ml-0 sm:ml-4 self-end sm:self-auto w-full sm:w-auto justify-between sm:justify-end">
-                    <span className="sm:hidden text-xs font-bold text-purple-400">View Lessons</span>
+                  <div className="flex items-center shrink-0">
                     {isLoadingThis ? (
                       <FiLoader className="animate-spin text-purple-400" size={18} />
                     ) : (
                       <motion.div
                         animate={{ rotate: isExpanded ? 90 : 0 }}
-                        className="text-white/40 hover:text-purple-400 transition-colors"
+                        className="text-white/40 hover:text-purple-400 transition-colors p-1"
                       >
                         <FiArrowRight size={18} />
                       </motion.div>
@@ -296,7 +295,7 @@ export default function StudentDashboard() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    className="border-t border-white/10 px-6 pb-6 pt-4"
+                    className="border-t border-white/10 px-4 sm:px-6 pb-5 sm:pb-6 pt-4"
                   >
                     {videos.length === 0 ? (
                       <p className="text-white/40 text-sm italic text-center py-4">No lessons uploaded yet for this course.</p>
@@ -306,22 +305,22 @@ export default function StudentDashboard() {
                           <Link
                             key={video._id}
                             href={`/video/${video._id}`}
-                            className="flex items-center gap-4 bg-white/5 hover:bg-purple-500/10 border border-white/10 hover:border-purple-500/40 rounded-xl p-4 transition-all group"
+                            className="flex items-center gap-3 sm:gap-4 bg-white/5 hover:bg-purple-500/10 border border-white/10 hover:border-purple-500/40 rounded-xl p-3 sm:p-4 transition-all group"
                           >
-                            <div className="w-10 h-10 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-sm group-hover:bg-purple-500/40 transition-colors">
+                            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 group-hover:bg-purple-500/40 transition-colors">
                               {vi + 1}
                             </div>
                             <div className="flex-1 min-w-0">
-                              <p className="font-semibold text-sm truncate group-hover:text-purple-300 transition-colors">{video.title}</p>
+                              <p className="font-semibold text-xs sm:text-sm truncate group-hover:text-purple-300 transition-colors">{video.title}</p>
                               {video.description && (
-                                <p className="text-xs text-white/40 truncate mt-0.5">{video.description}</p>
+                                <p className="text-[10px] sm:text-xs text-white/40 truncate mt-0.5">{video.description}</p>
                               )}
                             </div>
-                            <div className="flex items-center gap-1 text-xs text-white/30 shrink-0">
-                              <FiClock size={12} />
-                              {formatDuration(video.duration)}
+                            <div className="flex items-center gap-0.5 sm:gap-1 text-[10px] sm:text-xs text-white/30 shrink-0">
+                              <FiClock size={11} className="sm:size-[13px]" />
+                              <span>{formatDuration(video.duration)}</span>
                             </div>
-                            <FiPlay size={14} className="text-white/20 group-hover:text-purple-400 transition-colors shrink-0" />
+                            <FiPlay size={13} className="text-white/20 group-hover:text-purple-400 transition-colors shrink-0 hidden sm:block" />
                           </Link>
                         ))}
                       </div>

@@ -152,148 +152,179 @@ type CourseType = {
   cardBg: string;
 };
 
+/* ─────────── STATIC DATA ─────────── */
+const slides = [
+  {
+    img: '/hero1.png',
+    accent: '#f5c518',
+    tag: "Kerala's #1 Job-Focused Academy",
+    headline: 'Accelerate Your',
+    highlight: 'Career',
+    sub: 'Placement-focused courses in Healthcare, IT & Industrial Safety that match your career goals.',
+    cta1: 'Start Learning',
+    cta2: 'Explore Courses',
+  },
+  {
+    img: '/hero2.png',
+    accent: '#ff6b35',
+    tag: '100% Placement Focused Training',
+    headline: 'Earn Your',
+    highlight: 'Certification',
+    sub: 'Industry-recognized certifications in HSE Engineering, General Duty, and Hospital Administration.',
+    cta1: 'Enroll Now',
+    cta2: 'View Courses',
+  },
+  {
+    img: '/hero3.png',
+    accent: '#00e5d1',
+    tag: 'Expert Instructors • Live + Recorded',
+    headline: 'Learn From',
+    highlight: 'The Best',
+    sub: 'Expert-led online classes with lifetime access. Learn 24/7 with recorded sessions and live doubt clearing.',
+    cta1: 'Register Free',
+    cta2: 'View Courses',
+  },
+  {
+    img: '/hero4.png',
+    accent: '#c084fc',
+    tag: 'IT • Healthcare • Industrial Safety',
+    headline: 'Land Your',
+    highlight: 'Dream Job',
+    sub: 'From SOC Analyst to Ethical Hacker — our courses guarantee you are job-ready from day one.',
+    cta1: 'Get Started',
+    cta2: 'View Courses',
+  },
+];
+
+const courses: CourseType[] = [
+  {
+    title: "Diploma in HSE Engineering",
+    category: "Industrial Safety",
+    desc: "Master health, safety & environmental standards for high-risk industrial environments with hands-on training.",
+    duration: "6 MONTHS",
+    img: "/assest/HSE COURSE COVER.png",
+    icon: "⚙️",
+    accentColor: "#f5c518",
+    accentBg: "rgba(245,197,24,0.2)",
+    overlay: "from-amber-900/80 to-amber-600/20",
+    cardBg: "from-[#1a1408] to-[#0d0d0d]",
+  },
+  {
+    title: "General Duty Assistant (GDA) General",
+    category: "Healthcare",
+    desc: "Comprehensive GDA training covering patient care, ward management and clinical support in hospitals.",
+    duration: "6 MONTHS",
+    img: "/assest/GDA GENERAL COURSE COVER.png",
+    icon: "🏥",
+    accentColor: "#ff6b35",
+    accentBg: "rgba(255,107,53,0.2)",
+    overlay: "from-orange-900/80 to-orange-600/20",
+    cardBg: "from-[#180a04] to-[#0d0d0d]",
+  },
+  {
+    title: "General Duty Assistant (GDA) NCVET",
+    category: "NCVET Certified",
+    desc: "Nationally recognized NCVET-certified GDA program, accepted across all major hospitals in India.",
+    duration: "6 MONTHS",
+    img: "/assest/GDA NCVET COURSE COVER.png",
+    icon: "📋",
+    accentColor: "#f472b6",
+    accentBg: "rgba(244,114,182,0.2)",
+    overlay: "from-rose-900/80 to-rose-600/20",
+    cardBg: "from-[#180612] to-[#0d0d0d]",
+  },
+  {
+    title: "Diploma in Hospital Administration",
+    category: "Management",
+    desc: "Lead healthcare facilities with expertise in hospital operations, patient flow & administrative excellence.",
+    duration: "6 MONTHS ",
+    img: "/assest/HOSPITAL ADMINISTRATION COURSE COVER.png",
+    icon: "🏢",
+    accentColor: "#38bdf8",
+    accentBg: "rgba(56,189,248,0.2)",
+    overlay: "from-sky-900/80 to-sky-600/20",
+    cardBg: "from-[#040e18] to-[#0d0d0d]",
+  },
+  {
+    title: "Certified Ethical Hacker (C|EH)",
+    category: "Cyber Security",
+    desc: "EC-Council aligned C|EH training — penetration testing, vulnerability assessment & offensive security.",
+    duration: "6 MONTHS",
+    img: "/assest/ETHICAL HACKING COURSE COVER.png",
+    icon: "🛡️",
+    accentColor: "#4ade80",
+    accentBg: "rgba(74,222,128,0.2)",
+    overlay: "from-green-900/80 to-green-600/20",
+    cardBg: "from-[#060f08] to-[#0d0d0d]",
+  },
+  {
+    title: "Certified SOC Analyst (C|SA)",
+    category: "Security Operations",
+    desc: "Become a job-ready SOC Analyst with real-world SIEM, threat detection & incident response skills.",
+    duration: "6 MONTHS ",
+    img: "/assest/SOC COURSE COVER.png",
+    icon: "📡",
+    accentColor: "#a78bfa",
+    accentBg: "rgba(167,139,250,0.2)",
+    overlay: "from-violet-900/80 to-violet-600/20",
+    cardBg: "from-[#0c0818] to-[#0d0d0d]",
+  },
+];
+
+const PARTICLES = [
+  { id: 0, x: 12, y: 15, size: 45, delay: 0.5, duration: 5.2 },
+  { id: 1, x: 85, y: 20, size: 30, delay: 1.2, duration: 4.8 },
+  { id: 2, x: 40, y: 75, size: 60, delay: 2.0, duration: 6.5 },
+  { id: 3, x: 65, y: 45, size: 70, delay: 0.1, duration: 7.2 },
+  { id: 4, x: 25, y: 60, size: 25, delay: 3.4, duration: 4.0 },
+  { id: 5, x: 78, y: 88, size: 50, delay: 1.8, duration: 5.9 },
+  { id: 6, x: 50, y: 10, size: 35, delay: 0.8, duration: 4.5 },
+  { id: 7, x: 92, y: 62, size: 65, delay: 2.5, duration: 6.8 },
+  { id: 8, x: 8, y: 82, size: 40, delay: 1.5, duration: 5.0 },
+  { id: 9, x: 33, y: 30, size: 55, delay: 3.1, duration: 7.5 },
+  { id: 10, x: 70, y: 15, size: 28, delay: 0.3, duration: 4.2 },
+  { id: 11, x: 18, y: 90, size: 75, delay: 2.8, duration: 8.0 },
+  { id: 12, x: 95, y: 35, size: 48, delay: 1.0, duration: 5.5 },
+  { id: 13, x: 58, y: 70, size: 32, delay: 0.7, duration: 4.7 },
+  { id: 14, x: 45, y: 50, size: 62, delay: 2.2, duration: 6.3 },
+  { id: 15, x: 82, y: 55, size: 22, delay: 3.9, duration: 4.1 },
+  { id: 16, x: 30, y: 5, size: 58, delay: 1.4, duration: 5.8 },
+  { id: 17, x: 62, y: 80, size: 38, delay: 0.9, duration: 5.1 },
+];
+
 /* ─────────── MAIN COMPONENT ─────────── */
 export default function Home() {
-  const slides = [
-    {
-      img: '/hero1.png',
-      accent: '#f5c518',
-      tag: "Kerala's #1 Job-Focused Academy",
-      headline: 'Accelerate Your',
-      highlight: 'Career',
-      sub: 'Placement-focused courses in Healthcare, IT & Industrial Safety that match your career goals.',
-      cta1: 'Start Learning',
-      cta2: 'Explore Courses',
-    },
-    {
-      img: '/hero2.png',
-      accent: '#ff6b35',
-      tag: '100% Placement Focused Training',
-      headline: 'Earn Your',
-      highlight: 'Certification',
-      sub: 'Industry-recognized certifications in HSE Engineering, General Duty, and Hospital Administration.',
-      cta1: 'Enroll Now',
-      cta2: 'View Courses',
-    },
-    {
-      img: '/hero3.png',
-      accent: '#00e5d1',
-      tag: 'Expert Instructors • Live + Recorded',
-      headline: 'Learn From',
-      highlight: 'The Best',
-      sub: 'Expert-led online classes with lifetime access. Learn 24/7 with recorded sessions and live doubt clearing.',
-      cta1: 'Register Free',
-      cta2: 'View Courses',
-    },
-    {
-      img: '/hero4.png',
-      accent: '#c084fc',
-      tag: 'IT • Healthcare • Industrial Safety',
-      headline: 'Land Your',
-      highlight: 'Dream Job',
-      sub: 'From SOC Analyst to Ethical Hacker — our courses guarantee you are job-ready from day one.',
-      cta1: 'Get Started',
-      cta2: 'View Courses',
-    },
-  ];
-
-  const courses: CourseType[] = [
-    {
-      title: "Diploma in HSE Engineering",
-      category: "Industrial Safety",
-      desc: "Master health, safety & environmental standards for high-risk industrial environments with hands-on training.",
-      duration: "6 MONTHS",
-      img: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=600&q=80",
-      icon: "⚙️",
-      accentColor: "#f5c518",
-      accentBg: "rgba(245,197,24,0.2)",
-      overlay: "from-amber-900/80 to-amber-600/20",
-      cardBg: "from-[#1a1408] to-[#0d0d0d]",
-    },
-    {
-      title: "General Duty Assistant (GDA) General",
-      category: "Healthcare",
-      desc: "Comprehensive GDA training covering patient care, ward management and clinical support in hospitals.",
-      duration: "6 MONTHS",
-      img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80",
-      icon: "🏥",
-      accentColor: "#ff6b35",
-      accentBg: "rgba(255,107,53,0.2)",
-      overlay: "from-orange-900/80 to-orange-600/20",
-      cardBg: "from-[#180a04] to-[#0d0d0d]",
-    },
-    {
-      title: "General Duty Assistant (GDA) NCVET",
-      category: "NCVET Certified",
-      desc: "Nationally recognized NCVET-certified GDA program, accepted across all major hospitals in India.",
-      duration: "6 MONTHS",
-      img: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=600&q=80",
-      icon: "📋",
-      accentColor: "#f472b6",
-      accentBg: "rgba(244,114,182,0.2)",
-      overlay: "from-rose-900/80 to-rose-600/20",
-      cardBg: "from-[#180612] to-[#0d0d0d]",
-    },
-    {
-      title: "Diploma in Hospital Administration",
-      category: "Management",
-      desc: "Lead healthcare facilities with expertise in hospital operations, patient flow & administrative excellence.",
-      duration: "6 MONTHS ",
-      img: "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=600&q=80",
-      icon: "🏢",
-      accentColor: "#38bdf8",
-      accentBg: "rgba(56,189,248,0.2)",
-      overlay: "from-sky-900/80 to-sky-600/20",
-      cardBg: "from-[#040e18] to-[#0d0d0d]",
-    },
-    {
-      title: "Certified Ethical Hacker (C|EH)",
-      category: "Cyber Security",
-      desc: "EC-Council aligned C|EH training — penetration testing, vulnerability assessment & offensive security.",
-      duration: "6 MONTHS",
-      img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80",
-      icon: "🛡️",
-      accentColor: "#4ade80",
-      accentBg: "rgba(74,222,128,0.2)",
-      overlay: "from-green-900/80 to-green-600/20",
-      cardBg: "from-[#060f08] to-[#0d0d0d]",
-    },
-    {
-      title: "Certified SOC Analyst (C|SA)",
-      category: "Security Operations",
-      desc: "Become a job-ready SOC Analyst with real-world SIEM, threat detection & incident response skills.",
-      duration: "6 MONTHS ",
-      img: "https://images.unsplash.com/photo-1551808525-51a94da548ce?w=600&q=80",
-      icon: "📡",
-      accentColor: "#a78bfa",
-      accentBg: "rgba(167,139,250,0.2)",
-      overlay: "from-violet-900/80 to-violet-600/20",
-      cardBg: "from-[#0c0818] to-[#0d0d0d]",
-    },
-  ];
-
-  const particles = Array.from({ length: 18 }, (_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    size: Math.random() * 60 + 20,
-    delay: Math.random() * 4,
-    duration: Math.random() * 4 + 4,
-  }));
+  const particles = PARTICLES;
 
   const [current, setCurrent] = useState(0);
-  const [direction, setDirection] = useState(1);
   const [videoPlaying, setVideoPlaying] = useState(false);
+  const [consultationName, setConsultationName] = useState("");
+  const [consultationPhone, setConsultationPhone] = useState("");
+
+  const handleWhatsAppRedirect = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!consultationName.trim()) {
+      alert("Please enter your full name.");
+      return;
+    }
+    if (!consultationPhone.trim()) {
+      alert("Please enter your phone number.");
+      return;
+    }
+    const message = `Hello Tech Meridian Academy, I would like to request a free consultation.\n\nName: ${consultationName.trim()}\nPhone: ${consultationPhone.trim()}`;
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/916282730508?text=${encodedMessage}`;
+    window.open(whatsappUrl, '_blank');
+  };
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setDirection(1);
       setCurrent(prev => (prev + 1) % slides.length);
     }, 5500);
     return () => clearInterval(timer);
   }, []);
 
-  const goTo = (idx: number) => { setDirection(idx > current ? 1 : -1); setCurrent(idx); };
+  const goTo = (idx: number) => { setCurrent(idx); };
   const prev = () => goTo((current - 1 + slides.length) % slides.length);
   const next = () => goTo((current + 1) % slides.length);
 
@@ -340,26 +371,6 @@ export default function Home() {
             {/* Left: Text */}
             <div className="w-full lg:w-[55%] flex flex-col items-start">
 
-              {/* ── Brand Logo (hero) ── */}
-              <motion.div
-                initial={{ opacity: 0, y: -16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: 'easeOut' }}
-                className="mb-7 inline-block"
-              >
-                <img
-                  src="/logo.png"
-                  alt="Tech Meridian Academy"
-                  className="h-12 sm:h-14 w-auto object-contain"
-                  style={{
-                    maxWidth: '220px',
-                    background: 'white',
-                    borderRadius: '10px',
-                    padding: '5px 10px',
-                    boxShadow: '0 4px 24px rgba(0,0,0,0.4), 0 0 32px rgba(168,109,180,0.2)',
-                  }}
-                />
-              </motion.div>
 
               {/* Accent badge */}
               <AnimatePresence mode="wait">
@@ -540,6 +551,29 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ══════════════════════════ PROMO BANNER ══════════════════════════ */}
+      <section className="w-full px-4 sm:px-6 py-4 md:py-8">
+        <div className="max-w-[1200px] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
+            whileHover={{ scale: 1.01 }}
+            className="relative rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] cursor-pointer group"
+            style={{ boxShadow: '0 0 0 1px rgba(255,255,255,0.06), 0 20px 60px rgba(0,0,0,0.5), 0 0 80px rgba(56,189,248,0.08)' }}
+          >
+            <img
+              src="/promo-banner.png.jpeg"
+              alt="Shape Your Future with Tech Meridian Academy"
+              className="w-full h-auto object-cover block transition-transform duration-700 group-hover:scale-[1.02]"
+            />
+            {/* Subtle overlay on hover */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-[2rem]" />
+          </motion.div>
+        </div>
+      </section>
+
       {/* ══════════════════════════ 3D COURSES ══════════════════════════ */}
       <section id="courses" className="w-full py-14 md:py-20 px-4 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
@@ -566,7 +600,7 @@ export default function Home() {
               transition={{ delay: 0.1 }}
               className="text-base md:text-lg text-white/50 mt-4 max-w-xl mx-auto px-4"
             >
-              Industry-leading programs designed to fast-track your career in today's most in-demand fields.
+              Industry-leading programs designed to fast-track your career in today&apos;s most in-demand fields.
             </motion.p>
           </div>
 
@@ -610,7 +644,7 @@ export default function Home() {
               <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, delay: 0.15 }} className="w-full md:w-1/2">
                 <p className="text-xs font-black tracking-[0.3em] uppercase text-purple-400 mb-4">Expert Guidance</p>
                 <h3 className="text-3xl md:text-4xl font-black text-white mb-6">Expert Mentor Support</h3>
-                <p className="text-white/55 text-lg leading-relaxed mb-8">Our industry-expert mentors provide dedicated guidance, answer complex questions, and ensure you're never stuck on a concept.</p>
+                <p className="text-white/55 text-lg leading-relaxed mb-8">Our industry-expert mentors provide dedicated guidance, answer complex questions, and ensure you&apos;re never stuck on a concept.</p>
                 <ul className="space-y-4">
                   {["Responsive Live Q&A Sessions", "One-on-One Career Counseling", "Personalized Feedback"].map(item => (
                     <li key={item} className="flex items-center gap-3 text-white/80 font-semibold">
@@ -672,32 +706,36 @@ export default function Home() {
                 Confused About<br />Which Course?
               </h2>
               <p className="text-purple-200 font-medium leading-relaxed">
-                Leave a request for a free consultation — we'll help you decide where to start and answer all your questions.
+                Leave a request for a free consultation — we&apos;ll help you decide where to start and answer all your questions.
               </p>
               <p className="text-white/50 text-sm mt-3 italic">⏱ Expected wait time: 15 minutes</p>
             </div>
 
-            <form className="relative z-10 w-full md:w-[380px] flex flex-col gap-4" onSubmit={e => e.preventDefault()}>
+            <form className="relative z-10 w-full md:w-[380px] flex flex-col gap-4" onSubmit={handleWhatsAppRedirect}>
               <input
                 type="text"
                 placeholder="Your Full Name"
+                value={consultationName}
+                onChange={e => setConsultationName(e.target.value)}
                 className="w-full bg-white/15 backdrop-blur-sm rounded-2xl px-6 py-4 outline-none text-white font-semibold placeholder:text-white/40 border border-white/20 focus:border-white/50 focus:bg-white/20 transition-all"
               />
               <input
                 type="tel"
                 placeholder="Phone Number"
+                value={consultationPhone}
+                onChange={e => setConsultationPhone(e.target.value)}
                 className="w-full bg-white/15 backdrop-blur-sm rounded-2xl px-6 py-4 outline-none text-white font-semibold placeholder:text-white/40 border border-white/20 focus:border-white/50 focus:bg-white/20 transition-all"
               />
               <motion.button
-                type="button"
+                type="submit"
                 whileHover={{ scale: 1.03, boxShadow: '0 10px 30px rgba(250,204,21,0.5)' }}
                 whileTap={{ scale: 0.97 }}
-                className="w-full rounded-2xl py-4 font-black text-base text-[#3b1f80] shadow-xl"
+                className="w-full rounded-2xl py-4 font-black text-base text-[#3b1f80] shadow-xl cursor-pointer"
                 style={{ background: 'linear-gradient(135deg, #facc15, #fbbf24)' }}
               >
                 LEAVE A REQUEST →
               </motion.button>
-              <p className="text-[10px] text-white/40 text-center px-4">By clicking the button, you agree to the processing of personal data.</p>
+              <p className="text-[10px] text-white/40 text-center px-4">By clicking the button, you will be redirected to WhatsApp to submit your request.</p>
             </form>
           </motion.div>
         </div>
