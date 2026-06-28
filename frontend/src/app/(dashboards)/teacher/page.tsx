@@ -270,32 +270,32 @@ export default function TeacherDashboard() {
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans overflow-x-hidden">
 
       {/* Nav */}
-      <nav className="bg-white border-b border-slate-200 sticky top-0 z-50 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+      <nav className="bg-white border-b border-slate-200 sticky top-0 z-50 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shadow-sm">
         <div className="flex items-center gap-3">
-          <Link href="/">
-             <img src="/logo.png" alt="Tech Meridian Academy" className="h-8 md:h-10 object-contain mix-blend-multiply" />
+          <Link href="/" className="shrink-0">
+             <img src="/logo.png" alt="Tech Meridian Academy" className="h-8 object-contain mix-blend-multiply" />
           </Link>
           <div className="border-l border-slate-200 pl-3 hidden sm:block">
             <p className="text-xs text-slate-400 font-black uppercase tracking-widest leading-none">Instructor</p>
             <p className="text-[10px] text-slate-300 font-bold uppercase tracking-tight mt-1">Portal</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
+        <div className="flex items-center gap-1.5 sm:gap-3 justify-end shrink-0">
           {user && (
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 bg-slate-100 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full hidden sm:flex">
-              <FiUser size={14} />
-              <span className="font-semibold">{user.name.split(' ')[0]}</span>
-              <span className="text-[#f44bad] font-bold text-[10px] sm:text-xs">• Teacher</span>
+            <div className="flex items-center gap-1.5 text-[11px] sm:text-sm text-slate-500 bg-slate-100 px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full shrink-0">
+              <FiUser size={13} className="shrink-0" />
+              <span className="font-semibold truncate max-w-[80px] sm:max-w-none">{user.name.split(' ')[0]}</span>
+              <span className="text-[#f44bad] font-bold text-[10px] sm:text-xs hidden md:inline">• Teacher</span>
             </div>
           )}
           <button
             onClick={() => setShowCreateCourse(true)}
-            className="flex items-center gap-1 sm:gap-2 bg-[#2d3b8e] hover:bg-[#1e2a6e] text-white text-xs sm:text-sm font-bold px-3 py-2 sm:px-4 sm:py-2 rounded-xl transition-all cursor-pointer shadow-md shrink-0"
+            className="flex items-center gap-1 bg-[#2d3b8e] hover:bg-[#1e2a6e] text-white text-[11px] sm:text-sm font-bold px-2.5 py-2 sm:px-4 sm:py-2 rounded-xl transition-all cursor-pointer shadow-md shrink-0"
           >
-            <FiPlus size={14} /> <span className="hidden sm:inline">New Course</span>
+            <FiPlus size={13} /> <span className="hidden sm:inline">New Course</span>
           </button>
-          <button onClick={handleLogout} className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-red-400 hover:text-red-600 bg-red-50 hover:bg-red-100 px-3 py-2 sm:px-4 sm:py-2 rounded-xl transition-all cursor-pointer shrink-0">
-            <FiLogOut size={14} /> <span className="hidden sm:inline">Logout</span>
+          <button onClick={handleLogout} className="flex items-center gap-1 text-[11px] sm:text-sm text-red-400 hover:text-red-600 bg-red-50 hover:bg-red-100 px-2.5 py-2 sm:px-4 sm:py-2 rounded-xl transition-all cursor-pointer shrink-0">
+            <FiLogOut size={13} /> <span className="hidden sm:inline">Logout</span>
           </button>
         </div>
       </nav>

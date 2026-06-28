@@ -142,25 +142,25 @@ export default function StudentDashboard() {
   return (
     <div className="min-h-screen bg-[#0d0e1a] text-white font-sans overflow-x-hidden">
       {/* Top Nav */}
-      <nav className="border-b border-white/10 bg-[#0d0e1a]/80 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <nav className="border-b border-white/10 bg-[#0d0e1a]/80 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Link href="/" className="bg-white rounded-lg p-1">
-             <img src="/logo.png" alt="Tech Meridian Academy" className="h-8 md:h-10 object-contain mix-blend-multiply" />
+          <Link href="/" className="bg-white rounded-lg p-1 shrink-0">
+             <img src="/logo.png" alt="Tech Meridian Academy" className="h-8 object-contain mix-blend-multiply" />
           </Link>
         </div>
-        <div className="flex items-center gap-3 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
           {user && (
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-white/60 bg-white/5 px-3 sm:px-4 py-2 rounded-full border border-white/10">
-              <FiUser size={14} />
-              <span className="inline">{user.name.split(' ')[0]}</span>
+            <div className="flex items-center gap-1.5 text-[11px] sm:text-sm text-white/60 bg-white/5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/10 shrink-0">
+              <FiUser size={13} className="shrink-0" />
+              <span className="truncate max-w-[80px] sm:max-w-none">{user.name.split(' ')[0]}</span>
               <span className="text-purple-400 font-bold hidden md:inline">• {user.branch}</span>
             </div>
           )}
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 text-xs sm:text-sm text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 px-3 sm:px-4 py-2 rounded-full border border-red-500/20 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 text-[11px] sm:text-sm text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-red-500/20 transition-all cursor-pointer shrink-0"
           >
-            <FiLogOut size={14} /> <span className="hidden sm:inline">Logout</span>
+            <FiLogOut size={13} /> <span className="hidden sm:inline">Logout</span>
           </button>
         </div>
       </nav>

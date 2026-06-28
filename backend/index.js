@@ -7,7 +7,13 @@ dotenv.config();
 
 const app = express();
 app.use(cors({
-    origin: ['http://localhost:3000', 'https://tech-meridian-academy.vercel.app'],
+    origin: (origin, callback) => {
+        if (!origin || origin.startsWith('http://localhost') || origin.endsWith('vercel.app')) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
     credentials: true,
 }));

@@ -154,7 +154,7 @@ export default function TeacherAuthPage() {
                   transition={{ duration: 0.22 }} onSubmit={handleLogin} className="flex flex-col gap-4">
 
                   <div>
-                    <label className="text-[10px] font-black text-white/40 tracking-widest uppercase mb-2 block">Token ID</label>
+                    <label className="text-[10px] font-black text-white/40 tracking-widest uppercase mb-2 block">Token Code</label>
                     <div className="flex items-center bg-white/[0.08] border border-white/10 rounded-xl px-4 py-3.5 focus-within:border-[#00d4ff]/60 transition-colors">
                       <FiHash size={15} className="text-white/30 mr-3 shrink-0" />
                       <input
