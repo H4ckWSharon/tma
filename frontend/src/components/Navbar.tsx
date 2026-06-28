@@ -66,7 +66,7 @@ export default function Navbar() {
             <img
               src="/logo.png"
               alt="Tech Meridian Academy"
-              style={{ height: '52px', width: 'auto', maxWidth: '210px', objectFit: 'contain', display: 'block' }}
+              style={{ height: '52px', width: 'auto', maxWidth: '240px', objectFit: 'contain', display: 'block' }}
             />
           </Link>
 
