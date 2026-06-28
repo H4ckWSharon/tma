@@ -376,13 +376,13 @@ export default function TeacherDashboard() {
                   <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto border-t border-slate-100 sm:border-none pt-3 sm:pt-0 shrink-0">
                     <div className="flex items-center gap-2">
                       <button
-                        onClick={() => { setShowUploadVideo(course._id); setExpandedCourse(course._id); }}
+                        onClick={(e) => { e.stopPropagation(); setShowUploadVideo(course._id); setExpandedCourse(course._id); }}
                         className="flex items-center gap-1 text-xs bg-[#2d3b8e]/10 text-[#2d3b8e] hover:bg-[#2d3b8e]/20 px-2.5 py-2 rounded-lg font-bold transition-colors cursor-pointer whitespace-nowrap"
                       >
                         <FiUploadCloud size={13} /> <span>Upload</span>
                       </button>
                       <button
-                        onClick={() => handleDeleteCourse(course._id, course.title)}
+                        onClick={(e) => { e.stopPropagation(); handleDeleteCourse(course._id, course.title); }}
                         className="flex items-center gap-1 text-xs bg-red-50 text-red-500 hover:bg-red-100 px-2.5 py-2 rounded-lg font-bold transition-colors cursor-pointer"
                         title="Delete course and all its videos"
                       >
@@ -390,7 +390,7 @@ export default function TeacherDashboard() {
                       </button>
                     </div>
                     <motion.button animate={{ rotate: isExp ? 180 : 0 }}
-                      onClick={() => fetchVideos(course._id)}
+                      onClick={(e) => { e.stopPropagation(); fetchVideos(course._id); }}
                       className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
                     >
                       <FiChevronDown size={16} />
