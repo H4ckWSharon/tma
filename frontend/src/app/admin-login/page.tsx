@@ -56,9 +56,9 @@ export default function AdminLoginPage() {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: 'spring', delay: 0.1 }}
-            className="w-24 h-24 rounded-3xl bg-white flex items-center justify-center mx-auto mb-4 shadow-[0_0_40px_rgba(255,255,255,0.2)] p-4"
+            className="w-48 h-16 rounded-2xl bg-white flex items-center justify-center mx-auto mb-4 shadow-[0_0_40px_rgba(255,255,255,0.2)] px-4 py-2"
           >
-            <img src="/logo.png" alt="Tech Meridian Academy" className="w-full h-full object-contain mix-blend-multiply" />
+            <img src="/logo.png" alt="Tech Meridian Academy" style={{ height: '36px', width: 'auto', maxWidth: '170px' }} className="h-9 w-auto object-contain mix-blend-multiply" />
           </motion.div>
           <h1 className="text-3xl font-black text-white tracking-tight">Admin Portal</h1>
           <p className="text-white/40 text-sm mt-1 font-medium">Tech Meridian Academy · Restricted Access</p>

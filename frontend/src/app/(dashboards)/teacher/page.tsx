@@ -273,7 +273,7 @@ export default function TeacherDashboard() {
       <nav className="bg-white border-b border-slate-200 sticky top-0 z-50 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shadow-sm">
         <div className="flex items-center gap-3">
           <Link href="/" className="shrink-0">
-             <img src="/logo.png" alt="Tech Meridian Academy" className="h-8 object-contain mix-blend-multiply" />
+             <img src="/logo.png" alt="Tech Meridian Academy" style={{ height: '32px', width: 'auto', maxWidth: '160px', objectFit: 'contain', display: 'block' }} className="h-8 w-auto max-w-[160px] object-contain mix-blend-multiply block" />
           </Link>
           <div className="border-l border-slate-200 pl-3 hidden sm:block">
             <p className="text-xs text-slate-400 font-black uppercase tracking-widest leading-none">Instructor</p>

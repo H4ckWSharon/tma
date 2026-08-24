@@ -144,8 +144,8 @@ export default function StudentDashboard() {
       {/* Top Nav */}
       <nav className="border-b border-white/10 bg-[#0d0e1a]/80 backdrop-blur-md sticky top-0 z-50 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Link href="/" className="bg-white rounded-lg p-1 shrink-0">
-             <img src="/logo.png" alt="Tech Meridian Academy" className="h-8 object-contain mix-blend-multiply" />
+          <Link href="/" className="bg-white rounded-lg p-1.5 shrink-0 flex items-center justify-center">
+             <img src="/logo.png" alt="Tech Meridian Academy" style={{ height: '30px', width: 'auto', maxWidth: '150px', objectFit: 'contain', display: 'block' }} className="h-7 w-auto max-w-[150px] object-contain mix-blend-multiply block" />
           </Link>
         </div>
         <div className="flex items-center gap-2 sm:gap-4 shrink-0">

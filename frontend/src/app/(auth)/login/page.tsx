@@ -154,11 +154,12 @@ export default function LoginPage() {
             {/* Right Side: 3D Illustration */}
             <div className="w-full md:w-6/12 bg-[#22242c] p-12 flex flex-col items-center justify-center relative overflow-hidden hidden md:flex border-l border-white/5 order-1 md:order-2">
               {/* Logo badge – small, clean, top-right */}
-              <div className="absolute top-5 right-5 z-20 bg-white rounded-xl p-2 shadow-lg">
+              <div className="absolute top-5 right-5 z-20 bg-white rounded-xl px-3 py-1.5 shadow-lg">
                 <img
                   src="/logo.png"
                   alt="Tech Meridian Academy"
-                  className="w-36 h-auto object-contain"
+                  style={{ height: '28px', width: 'auto', maxWidth: '130px' }}
+                  className="h-7 w-auto object-contain mix-blend-multiply"
                 />
               </div>
 

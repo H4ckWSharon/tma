@@ -108,8 +108,8 @@ export default function TeacherAuthPage() {
 
         {/* Logo Card */}
         <div className="flex justify-center mb-6">
-          <div className="bg-white rounded-2xl px-6 py-3 shadow-2xl">
-            <img src="/logo.png" alt="Tech Meridian Academy" style={{ mixBlendMode: 'multiply' }} className="h-12 sm:h-16 w-auto object-contain" />
+          <div className="bg-white rounded-2xl px-5 py-2.5 shadow-2xl flex items-center justify-center">
+            <img src="/logo.png" alt="Tech Meridian Academy" style={{ mixBlendMode: 'multiply', height: '36px', width: 'auto', maxWidth: '170px' }} className="h-9 w-auto max-w-[170px] object-contain" />
           </div>
         </div>
 
