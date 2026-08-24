@@ -220,48 +220,60 @@ export default function FaceCapture({ onCapture, onRetake }: FaceCaptureProps) {
 
       {/* === LIVE CAMERA PHASE === */}
       {phase === 'live' && (
-        <div className="w-full flex flex-col gap-2">
-          <div className="relative rounded-xl overflow-hidden bg-black w-full aspect-video">
+        <div className="w-full flex flex-col items-center gap-3">
+          {/* Oval Face Frame Container */}
+          <div className="relative w-56 h-72 sm:w-64 sm:h-80 rounded-[50%/40%] overflow-hidden bg-black shadow-2xl border-4 border-white/10 flex items-center justify-center">
             <video
               ref={videoRef}
               autoPlay
               playsInline
               muted
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover scale-x-[-1]"
               onCanPlay={() => setVideoReady(true)}
             />
-            {/* Overlay canvas for bounding box */}
+            {/* Overlay canvas for face detection box */}
             <canvas
               ref={overlayCanvasRef}
               width={640}
               height={480}
-              className="absolute inset-0 w-full h-full"
+              className="absolute inset-0 w-full h-full pointer-events-none scale-x-[-1]"
             />
 
-            {/* Capture button */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
+            {/* Glowing Oval Guide Ring Overlay */}
+            <div className="absolute inset-2 pointer-events-none rounded-[50%/40%] border-2 border-dashed transition-colors duration-300 flex items-center justify-center"
+                 style={{
+                   borderColor: detectionStatus === 'face_found' ? '#22c55e' : detectionStatus === 'multiple_faces' ? '#f97316' : 'rgba(255,255,255,0.4)',
+                   boxShadow: detectionStatus === 'face_found' ? '0 0 25px rgba(34,197,94,0.4), inset 0 0 15px rgba(34,197,94,0.3)' : 'none'
+                 }}>
+              <span className="text-[10px] font-bold tracking-widest uppercase bg-black/60 text-white/70 px-3 py-1 rounded-full backdrop-blur-md absolute top-4">
+                Align Face Here
+              </span>
+            </div>
+
+            {/* Capture button inside oval bottom */}
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10">
               <motion.button
-                whileTap={{ scale: 0.9 }}
+                whileTap={{ scale: 0.92 }}
                 type="button"
                 onClick={captureImage}
                 disabled={detectionStatus !== 'face_found' || !videoReady}
-                className={`flex items-center gap-2 px-5 py-3 rounded-full font-bold text-sm shadow-lg transition-all ${
+                className={`flex items-center gap-1.5 px-4 py-2 rounded-full font-bold text-xs shadow-xl transition-all ${
                   detectionStatus === 'face_found' && videoReady
-                    ? 'bg-green-500 text-white hover:bg-green-400 cursor-pointer'
-                    : 'bg-gray-600/70 text-gray-300 cursor-not-allowed'
+                    ? 'bg-emerald-500 text-white hover:bg-emerald-400 cursor-pointer shadow-emerald-500/40 animate-pulse'
+                    : 'bg-black/60 text-white/50 border border-white/20 cursor-not-allowed backdrop-blur-md'
                 }`}
               >
-                <FiCamera />
-                {detectionStatus === 'face_found' && videoReady ? 'Capture Face' : 'Waiting for Face...'}
+                <FiCamera size={14} />
+                {detectionStatus === 'face_found' && videoReady ? 'Capture Face' : 'Scanning...'}
               </motion.button>
             </div>
           </div>
 
           {/* Status bar */}
-          <div className={`text-center text-xs font-semibold py-1 px-3 rounded-lg bg-black/5 ${statusConfig[detectionStatus]?.color}`}>
+          <div className={`text-center text-xs font-semibold py-1.5 px-4 rounded-full bg-white/5 border border-white/10 ${statusConfig[detectionStatus]?.color}`}>
             {statusConfig[detectionStatus]?.text}
             {!faceApiLoaded && phase === 'live' && (
-              <span className="text-yellow-500 ml-2">(Live detection loading...)</span>
+              <span className="text-yellow-400 ml-2 animate-pulse">(Loading AI models...)</span>
             )}
           </div>
         </div>
@@ -269,11 +281,11 @@ export default function FaceCapture({ onCapture, onRetake }: FaceCaptureProps) {
 
       {/* === CAPTURED PHASE === */}
       {phase === 'captured' && capturedUrl && (
-        <div className="w-full flex flex-col gap-2">
-          <div className="relative rounded-xl overflow-hidden w-full aspect-video bg-black">
-            <img src={capturedUrl} className="w-full h-full object-cover" alt="Captured face" />
-            <div className="absolute top-3 left-3 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
-              <FiCheckCircle /> Face Captured
+        <div className="w-full flex flex-col items-center gap-3">
+          <div className="relative w-48 h-60 sm:w-52 sm:h-64 rounded-[50%/40%] overflow-hidden bg-black shadow-2xl border-4 border-emerald-500/60">
+            <img src={capturedUrl} className="w-full h-full object-cover scale-x-[-1]" alt="Captured face" />
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-emerald-500/90 text-white text-[10px] font-bold px-3 py-1 rounded-full flex items-center gap-1 backdrop-blur-md whitespace-nowrap shadow-lg">
+              <FiCheckCircle size={12} /> Face Verified
             </div>
           </div>
           <motion.button
@@ -281,7 +293,7 @@ export default function FaceCapture({ onCapture, onRetake }: FaceCaptureProps) {
             animate={{ opacity: 1 }}
             type="button"
             onClick={handleRetake}
-            className="w-full text-center py-2 text-xs font-bold text-gray-500 hover:text-purple-600 transition-colors cursor-pointer underline"
+            className="text-center py-1 text-xs font-bold text-gray-400 hover:text-purple-400 transition-colors cursor-pointer underline"
           >
             Retake Photo
           </motion.button>

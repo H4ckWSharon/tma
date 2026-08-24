@@ -1,5 +1,5 @@
 "use client";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
@@ -19,6 +19,11 @@ export default function TeacherAuthPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  // Pre-warm backend on page mount
+  useEffect(() => {
+    fetch(`${API}/health`).catch(() => {});
+  }, []);
 
   const [loginForm, setLoginForm] = useState({ tokenCode: '', password: '' });
   const [registerForm, setRegisterForm] = useState({

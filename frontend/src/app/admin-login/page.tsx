@@ -1,8 +1,10 @@
 "use client";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { FiLock, FiUser, FiShield, FiEye, FiEyeOff, FiAlertCircle } from 'react-icons/fi';
+
+const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -10,6 +12,11 @@ export default function AdminLoginPage() {
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  // Pre-warm backend on page load so login is instant (prevents cold-start delays)
+  useEffect(() => {
+    fetch(`${API}/health`).catch(() => {});
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();

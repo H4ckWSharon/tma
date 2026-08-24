@@ -1,10 +1,12 @@
 "use client";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import FaceCapture from '@/components/FaceCapture';
 import { FiUser, FiLock, FiBookOpen, FiHash, FiChevronLeft } from 'react-icons/fi';
+
+const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
 export default function LoginPage() {
   const [role, setRole] = useState<'Student'>('Student');
@@ -12,6 +14,11 @@ export default function LoginPage() {
   const [faceBlob, setFaceBlob] = useState<Blob | null>(null);
   const [faceDescriptor, setFaceDescriptor] = useState<number[] | null>(null);
   const router = useRouter();
+
+  // Pre-warm backend on page load so login is instant
+  useEffect(() => {
+    fetch(`${API}/health`).catch(() => {});
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
