@@ -1,7 +1,13 @@
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
+import dns from 'dns';
 
 dotenv.config();
+
+// Ensure public DNS fallback for MongoDB SRV resolution if local ISP/DNS blocks SRV queries
+try {
+  dns.setServers(['8.8.8.8', '1.1.1.1', ...dns.getServers()]);
+} catch {}
 
 const connectDB = async () => {
   try {
