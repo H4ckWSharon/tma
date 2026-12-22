@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/announcementstab.tsx","./src/components/coursestab.tsx","./src/components/dashboardtab.tsx","./src/components/directorytab.tsx","./src/components/loginview.tsx","./src/components/tokenstab.tsx","./src/lib/supabase.ts"],"version":"5.7.3"}

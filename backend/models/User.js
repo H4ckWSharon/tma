@@ -12,7 +12,14 @@ const userSchema = new mongoose.Schema({
   },
   hasFaceCaptured: { type: Boolean, default: false },
   faceEncodingId: { type: String }, // Reference to face encoding data
-  isActive: { type: Boolean, default: true } // Admin can block/unblock users
+  isActive: { type: Boolean, default: true }, // Admin can block/unblock users
+  // Mobile & profile extensions (additive)
+  phone: { type: String, default: '' },
+  bio: { type: String, default: '' },
+  avatarUrl: { type: String, default: '' },
+  pushTokens: [{ type: String }],
+  streakDays: { type: Number, default: 0 },
+  lastActiveDate: { type: Date }
 }, { timestamps: true });
 
 const User = mongoose.model('User', userSchema);

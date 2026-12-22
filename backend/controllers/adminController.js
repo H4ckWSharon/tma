@@ -74,3 +74,24 @@ export const getAllCourses = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+
+// GET detailed platform analytics (admin)
+export const getAdminAnalytics = async (req, res) => {
+  try {
+    const [students, activeStudents, teachers, courses, videos] = await Promise.all([
+      User.countDocuments({ role: 'Student' }),
+      User.countDocuments({ role: 'Student', isActive: true }),
+      User.countDocuments({ role: 'Teacher' }),
+      Course.countDocuments(),
+      Video.countDocuments(),
+    ]);
+    const branchBreakdown = await User.aggregate([
+      { $match: { role: 'Student' } },
+      { $group: { _id: '$branch', count: { $sum: 1 } } },
+      { $sort: { count: -1 } }
+    ]);
+    res.json({ students, activeStudents, teachers, courses, videos, branchBreakdown });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};

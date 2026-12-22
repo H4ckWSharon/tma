@@ -1,17 +1,25 @@
 import { S3Client, PutObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
-const s3Client = new S3Client({
-  region: process.env.AWS_REGION || 'us-east-1',
-  credentials: {
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID || 'dummy',
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || 'dummy',
+const getRegion = () => process.env.AWS_REGION || 'ap-south-1';
+const getBucket = () => process.env.AWS_S3_BUCKET_NAME || 'tma-videos-sharonanil555';
+
+const createS3Client = () => {
+  const config = { region: getRegion() };
+  if (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) {
+    config.credentials = {
+      accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+      secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+    };
   }
-});
+  return new S3Client(config);
+};
+
+const s3Client = createS3Client();
 
 const getUploadPresignedUrl = async (key, contentType) => {
   const command = new PutObjectCommand({
-    Bucket: process.env.AWS_S3_BUCKET_NAME || 'tma-videos',
+    Bucket: getBucket(),
     Key: key,
     ContentType: contentType
   });
@@ -20,10 +28,10 @@ const getUploadPresignedUrl = async (key, contentType) => {
 
 const getDownloadPresignedUrl = async (key) => {
   const command = new GetObjectCommand({
-    Bucket: process.env.AWS_S3_BUCKET_NAME || 'tma-videos',
+    Bucket: getBucket(),
     Key: key,
   });
   return await getSignedUrl(s3Client, command, { expiresIn: 3600 });
 };
 
-export { getUploadPresignedUrl, getDownloadPresignedUrl };
+export { s3Client, getBucket, getUploadPresignedUrl, getDownloadPresignedUrl };
