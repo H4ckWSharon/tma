@@ -50,7 +50,7 @@ const SLIDES = [
     tag: '24/7 Secure Cloud Learning',
     title: 'HD Recorded Classes & Study Notes',
     subtitle:
-      'Stream AWS S3 secured masterclasses with resume playback, downloadable PDF notes, and instant watch sync.',
+      'Stream cloud-secured masterclasses with resume playback, downloadable PDF notes, and instant watch sync.',
     accent: Colors.primaryLight,
     cover: COURSE_COVERS['HSE Engineering'],
     icon: PlayCircle,

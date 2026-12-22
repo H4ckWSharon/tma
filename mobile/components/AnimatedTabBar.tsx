@@ -10,7 +10,7 @@ export interface TabBarItem {
   name: string;
   label: string;
   icon: (color: string, focused: boolean) => React.ReactNode;
-  showDot?: boolean;
+  badgeCount?: number;
 }
 
 interface AnimatedTabBarProps {
@@ -59,7 +59,13 @@ function TabButton({
     >
       <Animated.View style={[styles.iconWrap, iconLiftStyle]}>
         {item.icon(focused ? accentColor : Colors.textMuted, focused)}
-        {item.showDot ? <View style={styles.redDot} /> : null}
+        {item.badgeCount && item.badgeCount > 0 ? (
+          <View style={styles.badgePill}>
+            <Text style={styles.badgeText}>
+              {item.badgeCount > 99 ? '99+' : item.badgeCount}
+            </Text>
+          </View>
+        ) : null}
       </Animated.View>
       <Text
         numberOfLines={1}
@@ -238,15 +244,24 @@ const styles = StyleSheet.create({
     borderRadius: 2,
     marginTop: 1,
   },
-  redDot: {
+  badgePill: {
     position: 'absolute',
-    top: 0,
-    right: 2,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
+    top: -4,
+    right: -6,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
+    paddingHorizontal: 4,
     backgroundColor: '#EF4444',
     borderWidth: 1.5,
     borderColor: 'rgba(11, 14, 34, 0.96)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeText: {
+    color: '#FFFFFF',
+    fontSize: 9,
+    fontWeight: '800',
+    lineHeight: 11,
   },
 });

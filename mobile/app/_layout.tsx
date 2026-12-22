@@ -38,7 +38,7 @@ function RootNavigator() {
 
     if (!session || !user || needsPortalVerification) {
       if (!inAuthGroup) {
-        router.replace(hasOnboarded ? '/(auth)/login' : '/(auth)/welcome');
+        router.replace('/(auth)/login');
       }
       return;
     }

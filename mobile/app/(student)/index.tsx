@@ -159,16 +159,23 @@ export default function StudentHomeScreen() {
                 <View
                   style={{
                     position: 'absolute',
-                    top: 6,
-                    right: 7,
-                    width: 9,
-                    height: 9,
-                    borderRadius: 4.5,
+                    top: -4,
+                    right: -4,
+                    minWidth: 18,
+                    height: 18,
+                    borderRadius: 9,
+                    paddingHorizontal: 4,
                     backgroundColor: '#EF4444',
                     borderWidth: 1.5,
                     borderColor: Colors.surface,
+                    alignItems: 'center',
+                    justifyContent: 'center',
                   }}
-                />
+                >
+                  <Text style={{ color: '#FFFFFF', fontSize: 9.5, fontWeight: '800' }}>
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </Text>
+                </View>
               ) : null}
             </Pressable>
             <View style={styles.streakPill}>

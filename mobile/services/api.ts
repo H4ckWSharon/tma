@@ -1310,6 +1310,45 @@ export const announcementApi = {
       .select('*, author:profiles!announcements_created_by_fkey(name, role)')
       .single();
     if (error || !data) throw new ApiError(error?.message || 'Failed to post announcement');
+    supabase.functions
+      .invoke('send-announcement-push', { body: { announcement_id: data.id } })
+      .catch(() => {});
+    return {
+      _id: data.id,
+      title: data.title,
+      body: data.body,
+      branch: data.branch,
+      priority: data.priority || 'normal',
+      createdBy: data.author ? { name: data.author.name, role: data.author.role } : undefined,
+      createdAt: data.created_at,
+    };
+  },
+
+  update: async (
+    id: string,
+    payload: {
+      title?: string;
+      body?: string;
+      branch?: string;
+      priority?: 'normal' | 'important' | 'urgent';
+    }
+  ): Promise<AnnouncementItem> => {
+    const updates: Record<string, unknown> = {};
+    if (payload.title !== undefined) updates.title = payload.title.trim();
+    if (payload.body !== undefined) updates.body = payload.body.trim();
+    if (payload.branch !== undefined) updates.branch = payload.branch;
+    if (payload.priority !== undefined) updates.priority = payload.priority;
+
+    const { data, error } = await supabase
+      .from('announcements')
+      .update(updates)
+      .eq('id', id)
+      .select('*, author:profiles!announcements_created_by_fkey(name, role)')
+      .single();
+    if (error || !data) throw new ApiError(error?.message || 'Failed to update announcement');
+    supabase.functions
+      .invoke('send-announcement-push', { body: { announcement_id: data.id } })
+      .catch(() => {});
     return {
       _id: data.id,
       title: data.title,

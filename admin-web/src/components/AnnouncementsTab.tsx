@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Megaphone, Send, Trash2 } from 'lucide-react';
+import { CheckCircle2, Megaphone, Pencil, Send, Trash2, X } from 'lucide-react';
 import { AnnouncementRow, BRANCHES, supabase } from '../lib/supabase';
 
 interface AnnouncementsTabProps {
@@ -13,16 +13,37 @@ export function AnnouncementsTab({
   announcements,
   onRefresh,
 }: AnnouncementsTabProps) {
+  const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [branch, setBranch] = useState<string>('All');
   const [priority, setPriority] = useState<'normal' | 'important' | 'urgent'>('normal');
   const [sending, setSending] = useState(false);
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const handlePublish = async (e: React.FormEvent) => {
+  const resetForm = () => {
+    setEditingId(null);
+    setTitle('');
+    setBody('');
+    setBranch('All');
+    setPriority('normal');
+  };
+
+  const startEdit = (a: AnnouncementRow) => {
+    setError(null);
+    setStatusMsg(null);
+    setEditingId(a.id);
+    setTitle(a.title);
+    setBody(a.body);
+    setBranch(a.branch || 'All');
+    setPriority(a.priority || 'normal');
+  };
+
+  const handlePublishOrUpdate = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setStatusMsg(null);
     if (!title.trim() || !body.trim()) {
       setError('Title and message body are required.');
       return;
@@ -30,42 +51,94 @@ export function AnnouncementsTab({
 
     setSending(true);
     try {
-      const { error: insErr } = await supabase.from('announcements').insert({
-        title: title.trim(),
-        body: body.trim(),
-        branch,
-        priority,
-        created_by: adminId,
-      });
-      if (insErr) throw insErr;
-      setTitle('');
-      setBody('');
+      let targetId = editingId;
+
+      if (editingId) {
+        const { error: updErr } = await supabase
+          .from('announcements')
+          .update({
+            title: title.trim(),
+            body: body.trim(),
+            branch,
+            priority,
+          })
+          .eq('id', editingId);
+        if (updErr) throw updErr;
+      } else {
+        const { data: inserted, error: insErr } = await supabase
+          .from('announcements')
+          .insert({
+            title: title.trim(),
+            body: body.trim(),
+            branch,
+            priority,
+            created_by: adminId,
+          })
+          .select('id')
+          .single();
+        if (insErr) throw insErr;
+        targetId = inserted?.id || null;
+      }
+
+      let pushNote = '';
+      if (targetId) {
+        const { data: pushData, error: pushErr } = await supabase.functions.invoke(
+          'send-announcement-push',
+          { body: { announcement_id: targetId } }
+        );
+        if (pushErr) {
+          pushNote = ` (Push warning: ${pushErr.message})`;
+        } else if (pushData && typeof pushData.sent === 'number') {
+          pushNote = ` • Push sent to ${pushData.sent} device(s)`;
+        }
+      }
+
+      setStatusMsg(
+        (editingId ? 'Announcement updated' : 'Announcement published') + pushNote
+      );
+      resetForm();
       await onRefresh();
     } catch (err: any) {
-      setError(err?.message || 'Failed to publish announcement.');
+      setError(err?.message || 'Failed to save announcement.');
     } finally {
       setSending(false);
     }
   };
 
   const handleDelete = async (id: string) => {
+    setError(null);
     const { error: delErr } = await supabase.from('announcements').delete().eq('id', id);
     if (delErr) {
       setError(delErr.message);
       return;
     }
+    if (editingId === id) resetForm();
     await onRefresh();
   };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
       <form
-        onSubmit={handlePublish}
+        onSubmit={handlePublishOrUpdate}
         className="rounded-2xl border border-white/10 bg-[#0F0F2B] p-5 space-y-4 h-fit"
       >
-        <div className="flex items-center gap-2">
-          <Megaphone className="h-5 w-5 text-[#00E5D1]" />
-          <h2 className="text-lg font-bold text-white">Broadcast Announcement</h2>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Megaphone className="h-5 w-5 text-[#00E5D1]" />
+            <h2 className="text-lg font-bold text-white">
+              {editingId ? 'Edit Announcement' : 'Broadcast Announcement'}
+            </h2>
+          </div>
+          {editingId && (
+            <button
+              type="button"
+              onClick={resetForm}
+              className="rounded-lg p-1 text-slate-400 hover:text-white cursor-pointer"
+              title="Cancel edit"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
         </div>
 
         <input
@@ -114,13 +187,24 @@ export function AnnouncementsTab({
           </div>
         )}
 
+        {statusMsg && (
+          <div className="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300">
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <span>{statusMsg}</span>
+          </div>
+        )}
+
         <button
           type="submit"
           disabled={sending}
           className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#08BDBD] py-2.5 text-sm font-bold text-white hover:opacity-95 disabled:opacity-50 cursor-pointer"
         >
           <Send className="h-4 w-4" />
-          {sending ? 'Publishing...' : 'Publish Broadcast'}
+          {sending
+            ? 'Sending...'
+            : editingId
+            ? 'Update & Notify'
+            : 'Publish Broadcast'}
         </button>
       </form>
 
@@ -128,7 +212,9 @@ export function AnnouncementsTab({
         {announcements.map((a) => (
           <div
             key={a.id}
-            className="rounded-2xl border border-white/10 bg-[#0F0F2B] p-5 flex items-start justify-between gap-4"
+            className={`rounded-2xl border bg-[#0F0F2B] p-5 flex items-start justify-between gap-4 ${
+              editingId === a.id ? 'border-[#00E5D1]' : 'border-white/10'
+            }`}
           >
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
@@ -154,13 +240,22 @@ export function AnnouncementsTab({
               <p className="text-sm text-slate-300 whitespace-pre-line">{a.body}</p>
             </div>
 
-            <button
-              onClick={() => handleDelete(a.id)}
-              className="rounded-lg border border-red-500/30 bg-red-500/10 p-2 text-red-300 hover:bg-red-500/20 shrink-0 cursor-pointer"
-              title="Delete announcement"
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => startEdit(a)}
+                className="rounded-lg border border-white/10 bg-[#07071A] p-2 text-slate-300 hover:border-[#00E5D1] hover:text-[#00E5D1] cursor-pointer"
+                title="Edit announcement"
+              >
+                <Pencil className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => handleDelete(a.id)}
+                className="rounded-lg border border-red-500/30 bg-red-500/10 p-2 text-red-300 hover:bg-red-500/20 cursor-pointer"
+                title="Delete announcement"
+              >
+                <Trash2 className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         ))}
 

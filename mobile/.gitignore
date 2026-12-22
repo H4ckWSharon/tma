@@ -37,6 +37,7 @@ yarn-error.*
 # signing keys & local build artifacts
 *.keystore
 keystore.properties
+google-services.json
 .expo-verify-dist/
 /builds
 

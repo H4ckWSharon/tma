@@ -1,9 +1,14 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { useFocusEffect } from 'expo-router';
 import { supabase } from '@/services/supabase';
-import { scheduleLocalReminder } from '@/services/notifications';
+import {
+  ensureNotificationChannel,
+  registerForPushNotificationsAsync,
+  scheduleLocalReminder,
+} from '@/services/notifications';
 import { useAuth } from '@/store/AuthContext';
 
 const LAST_SEEN_KEY = 'tma_last_seen_announcement_at';
@@ -23,39 +28,70 @@ const NotificationContext = createContext<NotificationContextValue>({
 export function NotificationProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   const [unreadCount, setUnreadCount] = useState(0);
+  const unreadRef = useRef(0);
+  const lastNotifiedIdRef = useRef<string | null>(null);
 
-  const refreshUnreadCount = useCallback(async () => {
-    if (!user) {
-      setUnreadCount(0);
-      Notifications.setBadgeCountAsync(0).catch(() => {});
-      return;
-    }
-    try {
-      const lastSeen = await AsyncStorage.getItem(LAST_SEEN_KEY);
-      let query = supabase
-        .from('announcements')
-        .select('id', { count: 'exact', head: true });
-      if (lastSeen) {
-        query = query.gt('created_at', lastSeen);
+  const applyUnreadCount = useCallback((next: number) => {
+    unreadRef.current = next;
+    setUnreadCount(next);
+    Notifications.setBadgeCountAsync(next).catch(() => {});
+  }, []);
+
+  const refreshUnreadCount = useCallback(
+    async (notifyIfIncreased = false) => {
+      if (!user) {
+        applyUnreadCount(0);
+        return;
       }
-      const { count } = await query;
-      const next = count ?? 0;
-      setUnreadCount(next);
-      Notifications.setBadgeCountAsync(next).catch(() => {});
-    } catch {
-      // ignore
-    }
-  }, [user]);
+      try {
+        const lastSeen = await AsyncStorage.getItem(LAST_SEEN_KEY);
+        let query = supabase
+          .from('announcements')
+          .select('id, title, body, created_by, created_at', { count: 'exact' })
+          .order('created_at', { ascending: false })
+          .limit(1);
+
+        if (lastSeen) {
+          query = query.gt('created_at', lastSeen);
+        }
+
+        const { data, count } = await query;
+        const next = count ?? 0;
+        const prev = unreadRef.current;
+        applyUnreadCount(next);
+
+        if (notifyIfIncreased && next > prev && data && data[0]) {
+          const latest: any = data[0];
+          if (
+            latest.created_by !== user._id &&
+            lastNotifiedIdRef.current !== latest.id
+          ) {
+            lastNotifiedIdRef.current = latest.id;
+            scheduleLocalReminder(
+              latest.title || 'New Academy Notice',
+              latest.body || 'Tap to view the latest announcement.',
+              next
+            ).catch(() => {});
+          }
+        }
+      } catch {
+        // ignore
+      }
+    },
+    [user, applyUnreadCount]
+  );
 
   const markAnnouncementsRead = useCallback(async () => {
     await AsyncStorage.setItem(LAST_SEEN_KEY, new Date().toISOString()).catch(() => {});
-    setUnreadCount(0);
-    Notifications.setBadgeCountAsync(0).catch(() => {});
-  }, []);
+    applyUnreadCount(0);
+    Notifications.dismissAllNotificationsAsync().catch(() => {});
+  }, [applyUnreadCount]);
 
   useEffect(() => {
-    refreshUnreadCount();
+    ensureNotificationChannel().catch(() => {});
+    refreshUnreadCount(false);
     if (!user) return;
+    registerForPushNotificationsAsync().catch(() => {});
 
     const channel = supabase
       .channel(`announcements-live-${user._id}`)
@@ -65,9 +101,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
         (payload) => {
           const row: any = payload.new;
           if (!row) return;
-          // Ignore announcements posted by ourselves
           if (row.created_by === user._id) return;
-          // Branch filter check for students
           if (
             user.role === 'Student' &&
             row.branch &&
@@ -78,29 +112,45 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
             return;
           }
 
-          setUnreadCount((prev) => {
-            const next = prev + 1;
-            Notifications.setBadgeCountAsync(next).catch(() => {});
-            return next;
-          });
+          if (lastNotifiedIdRef.current === row.id) return;
+          lastNotifiedIdRef.current = row.id;
+
+          const nextCount = unreadRef.current + 1;
+          applyUnreadCount(nextCount);
 
           scheduleLocalReminder(
             row.title || 'New Academy Notice',
             row.body || 'Tap to view the latest announcement.',
-            1
+            nextCount
           ).catch(() => {});
         }
       )
       .subscribe();
 
+    const appStateSub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') {
+        refreshUnreadCount(true);
+      }
+    });
+
+    const interval = setInterval(() => {
+      refreshUnreadCount(true);
+    }, 12000);
+
     return () => {
+      clearInterval(interval);
+      appStateSub.remove();
       supabase.removeChannel(channel).catch(() => {});
     };
-  }, [user, refreshUnreadCount]);
+  }, [user, refreshUnreadCount, applyUnreadCount]);
 
   return (
     <NotificationContext.Provider
-      value={{ unreadCount, markAnnouncementsRead, refreshUnreadCount }}
+      value={{
+        unreadCount,
+        markAnnouncementsRead,
+        refreshUnreadCount: () => refreshUnreadCount(false),
+      }}
     >
       {children}
     </NotificationContext.Provider>
@@ -136,13 +186,11 @@ export function useLiveSync(tables: string[], onRefresh: () => void) {
       }, 350);
     };
 
-    const channel = supabase.channel(`live-sync-${tablesKey}-${Math.random().toString(36).slice(2, 8)}`);
+    const channel = supabase.channel(
+      `live-sync-${tablesKey}-${Math.random().toString(36).slice(2, 8)}`
+    );
     for (const table of tables) {
-      channel.on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table },
-        trigger
-      );
+      channel.on('postgres_changes', { event: '*', schema: 'public', table }, trigger);
     }
     channel.subscribe();
 

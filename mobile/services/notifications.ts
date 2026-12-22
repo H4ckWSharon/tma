@@ -3,24 +3,29 @@ import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 import { authApi } from './api';
 
+export const NOTICE_CHANNEL_ID = 'tma-notices-v2';
+
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
     shouldShowBanner: true,
     shouldShowList: true,
     shouldPlaySound: true,
-    shouldSetBadge: false,
+    shouldSetBadge: true,
   }),
 });
 
-export async function registerForPushNotificationsAsync(): Promise<string | null> {
+export async function ensureNotificationChannel(): Promise<boolean> {
   try {
     if (Platform.OS === 'android') {
-      await Notifications.setNotificationChannelAsync('tma-default', {
-        name: 'Tech Meridian Updates',
-        importance: Notifications.AndroidImportance.HIGH,
-        vibrationPattern: [0, 200, 150, 200],
+      await Notifications.setNotificationChannelAsync(NOTICE_CHANNEL_ID, {
+        name: 'Tech Meridian Notices',
+        importance: Notifications.AndroidImportance.MAX,
+        sound: 'default',
+        enableVibrate: true,
+        vibrationPattern: [0, 250, 150, 250],
         lightColor: '#08BDBD',
+        showBadge: true,
       });
     }
 
@@ -30,12 +35,30 @@ export async function registerForPushNotificationsAsync(): Promise<string | null
       const { status } = await Notifications.requestPermissionsAsync();
       finalStatus = status;
     }
-    if (finalStatus !== 'granted') return null;
+    return finalStatus === 'granted';
+  } catch {
+    return false;
+  }
+}
 
-    const projectId = Constants.expoConfig?.extra?.eas?.projectId;
-    if (!projectId) return null; // Avoid throwing when EAS projectId isn't linked yet
+export async function registerForPushNotificationsAsync(): Promise<string | null> {
+  try {
+    const granted = await ensureNotificationChannel();
+    if (!granted) return null;
 
-    const token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
+    let token: string | null = null;
+    try {
+      const deviceToken = await Notifications.getDevicePushTokenAsync();
+      if (typeof deviceToken?.data === 'string' && deviceToken.data.length > 0) {
+        token = deviceToken.data;
+      }
+    } catch {
+      const projectId = Constants.expoConfig?.extra?.eas?.projectId;
+      if (projectId) {
+        token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
+      }
+    }
+
     if (token) {
       await authApi.registerPushToken(token).catch(() => {});
     }
@@ -45,14 +68,26 @@ export async function registerForPushNotificationsAsync(): Promise<string | null
   }
 }
 
-export async function scheduleLocalReminder(title: string, body: string, secondsFromNow = 2) {
+export async function scheduleLocalReminder(
+  title: string,
+  body: string,
+  badgeCount?: number
+) {
   try {
+    const granted = await ensureNotificationChannel();
+    if (!granted) return;
+
     await Notifications.scheduleNotificationAsync({
-      content: { title, body, sound: true },
-      trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
-        seconds: Math.max(1, secondsFromNow),
+      content: {
+        title,
+        body,
+        sound: 'default',
+        badge: badgeCount,
+        priority: Notifications.AndroidNotificationPriority.MAX,
       },
+      trigger: Platform.OS === 'android' ? { channelId: NOTICE_CHANNEL_ID } : null,
     });
-  } catch {}
+  } catch {
+    // ignore
+  }
 }

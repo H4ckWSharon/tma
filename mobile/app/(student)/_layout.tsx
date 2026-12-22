@@ -42,7 +42,7 @@ const STUDENT_TABS: TabBarItem[] = [
 export default function StudentTabsLayout() {
   const { unreadCount } = useNotifications();
   const tabs = STUDENT_TABS.map((t) =>
-    t.name === 'index' ? { ...t, showDot: unreadCount > 0 } : t
+    t.name === 'index' ? { ...t, badgeCount: unreadCount } : t
   );
 
   return (
